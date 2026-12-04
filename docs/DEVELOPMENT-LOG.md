@@ -261,3 +261,27 @@ a disabled square reads.
 
 The screenshots were retaken a third time. The seeded games came out identical once
 more, so again no number in the report moved and only the pictures changed.
+
+## 4 December 2026 — an Uzbek translation of the report
+
+The report now exists in Uzbek as well, as `MOD004883-Component2-Hisobot-UZ.docx`.
+It is not the submission and carries a line on its cover page saying so: the module
+is taught and assessed in English. Its purpose is checking. A sentence can read
+smoothly in English and still not say anything, and that is much easier to notice in
+one's first language.
+
+Building a second document meant the machinery was about to exist twice, so the part
+that decides how a page looks — the paragraph and heading helpers, the figure and
+caption helpers, the table helper, the styles, the footer and the document assembly —
+moved into `docx-common.js`, and both scripts now use it. The English script kept
+every word it had; the document it produces was rebuilt and compared afterwards, and
+it still has 2,986 words in sections 1 to 8 and fourteen captioned figures.
+
+One thing had to differ rather than be shared. Word numbers captions with a SEQ field
+and builds its table of figures from that field's name, so the English document
+counts "Figure" and the Uzbek one counts "Rasm". Passing the label in keeps the two
+sequences from running into each other.
+
+The translation is a translation, not a second source: nothing checks that the two
+stay in step, so a change to one has to be made in the other by hand. That is
+recorded in REPORT.md next to the build commands, where it will be seen.

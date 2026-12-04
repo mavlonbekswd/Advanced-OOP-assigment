@@ -3,8 +3,9 @@
  *
  * The prose here is kept identical to the Markdown files in this folder; this
  * script adds only what Word has to supply: a cover page, a table of contents,
- * a table of figures, numbered headings, the fourteen captioned figures and a single
- * font throughout.
+ * a table of figures, numbered headings, the fourteen captioned figures and a
+ * single font throughout. Everything that decides how a page looks lives in
+ * docx-common.js, which the Uzbek translation is built from as well.
  *
  * Usage, from the repository root:
  *   NODE_PATH=<folder holding node_modules> node docs/report/build-docx.js
@@ -13,134 +14,17 @@
  * so that it always comes from wordcount.sh rather than from this file.
  */
 
-const fs = require('fs');
-const path = require('path');
+const common = require('./docx-common');
 const {
-  AlignmentType, Document, Footer, HeadingLevel, ImageRun, LevelFormat,
-  PageBreak, PageNumber, Packer, Paragraph, SectionType, SequentialIdentifier,
-  ShadingType, Table, TableCell, TableRow, TableOfContents, TextRun, WidthType,
-} = require('docx');
+  p, h1, h2, cell, table, coverLine, write,
+  Paragraph, TextRun, PageBreak, Table, TableRow, WidthType,
+} = common;
 
-const BODY_FONT = 'Arial';
-const CODE_FONT = 'Courier New';
-const ROOT = path.resolve(__dirname, '..', '..');
 const WORDS = process.argv[2] || 'see wordcount.sh';
 
-/* ---------- inline formatting -------------------------------------------- */
-
-// Splits a line on **bold** and `code` and returns the runs for it.
-function runs(text, base = {}) {
-  const out = [];
-  const re = /(\*\*[^*]+\*\*|`[^`]+`)/g;
-  let last = 0;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) {
-      out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
-    }
-    const token = m[0];
-    if (token.startsWith('**')) {
-      out.push(new TextRun({ text: token.slice(2, -2), bold: true, ...base }));
-    } else {
-      out.push(new TextRun({ text: token.slice(1, -1), font: CODE_FONT, size: 20, ...base }));
-    }
-    last = m.index + token.length;
-  }
-  if (last < text.length) {
-    out.push(new TextRun({ text: text.slice(last), ...base }));
-  }
-  return out;
-}
-
-function p(text, opts = {}) {
-  return new Paragraph({
-    children: runs(text),
-    alignment: AlignmentType.JUSTIFIED,
-    spacing: { after: 160, line: 276 },
-    ...opts,
-  });
-}
-
-function h1(text) {
-  return new Paragraph({ text, heading: HeadingLevel.HEADING_1 });
-}
-
-function h2(text) {
-  return new Paragraph({ text, heading: HeadingLevel.HEADING_2 });
-}
-
-function bullet(text) {
-  return new Paragraph({
-    children: runs(text),
-    numbering: { reference: 'report-bullets', level: 0 },
-    spacing: { after: 100, line: 276 },
-  });
-}
-
-/* ---------- figures ------------------------------------------------------ */
-
-// A figure is the picture, then a caption numbered by a SEQ field so that the
-// table of figures can collect it.
-function figure(file, width, height, caption) {
-  return [
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      spacing: { before: 160, after: 80 },
-      children: [new ImageRun({
-        type: 'png',
-        data: fs.readFileSync(path.join(ROOT, file)),
-        transformation: { width, height },
-      })],
-    }),
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      style: 'Caption',
-      spacing: { after: 240 },
-      children: [
-        new TextRun({ text: 'Figure ' }),
-        new SequentialIdentifier('Figure'),
-        new TextRun({ text: ' — ' + caption }),
-      ],
-    }),
-  ];
-}
-
-/* ---------- tables ------------------------------------------------------- */
-
-function cell(text, { bold = false, width, shaded = false } = {}) {
-  return new TableCell({
-    width: { size: width, type: WidthType.DXA },
-    shading: shaded ? { type: ShadingType.CLEAR, fill: 'DCEAFB' } : undefined,
-    margins: { top: 60, bottom: 60, left: 100, right: 100 },
-    children: [new Paragraph({
-      spacing: { after: 0, line: 240 },
-      children: runs(text, bold ? { bold: true } : {}),
-    })],
-  });
-}
-
-function table(columnWidths, rows) {
-  return new Table({
-    columnWidths,
-    width: { size: columnWidths.reduce((a, b) => a + b, 0), type: WidthType.DXA },
-    rows: rows.map((cells, i) => new TableRow({
-      tableHeader: i === 0,
-      children: cells.map((text, j) => cell(text, {
-        width: columnWidths[j], bold: i === 0, shaded: i === 0,
-      })),
-    })),
-  });
-}
-
-/* ---------- cover page --------------------------------------------------- */
-
-function coverLine(text, opts = {}) {
-  return new Paragraph({
-    alignment: AlignmentType.CENTER,
-    spacing: { after: 120 },
-    children: [new TextRun({ text, ...opts })],
-  });
-}
+// Captions in this document are numbered as "Figure n".
+const figure = (file, width, height, caption) =>
+  common.figure('Figure', file, width, height, caption);
 
 const cover = [
   new Paragraph({ text: '', spacing: { after: 1600 } }),
@@ -160,25 +44,7 @@ const cover = [
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
-/* ---------- front matter ------------------------------------------------- */
-
-// The two front-matter titles are not Heading 1, or they would list themselves
-// inside the table of contents.
-function frontTitle(text) {
-  return new Paragraph({
-    spacing: { before: 0, after: 240 },
-    children: [new TextRun({ text, font: BODY_FONT, size: 30, bold: true })],
-  });
-}
-
-const frontMatter = [
-  frontTitle('Table of Contents'),
-  new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-2' }),
-  new Paragraph({ children: [new PageBreak()] }),
-  frontTitle('Table of Figures'),
-  new TableOfContents('Figures', { hyperlink: true, captionLabel: 'Figure' }),
-  new Paragraph({ children: [new PageBreak()] }),
-];
+const frontMatter = common.frontMatter('Table of Contents', 'Table of Figures', 'Figure');
 
 /* ---------- the report --------------------------------------------------- */
 
@@ -378,61 +244,6 @@ body.push(table([1800, 7000], [
 
 /* ---------- document ---------------------------------------------------- */
 
-const heading = (size, before, after) => ({
-  run: { font: BODY_FONT, size, bold: true, color: '000000' },
-  paragraph: { spacing: { before, after }, keepNext: true },
-});
-
-const doc = new Document({
-  creator: 'MOD004883 Component 2',
-  title: 'A Single-Player Battleship Game in Java',
-  features: { updateFields: true },
-  numbering: {
-    config: [{
-      reference: 'report-bullets',
-      levels: [{
-        level: 0, format: LevelFormat.BULLET, text: '•',
-        alignment: AlignmentType.LEFT,
-        style: { paragraph: { indent: { left: 567, hanging: 283 } } },
-      }],
-    }],
-  },
-  styles: {
-    default: {
-      document: { run: { font: BODY_FONT, size: 22, color: '000000' } },
-      title: heading(44, 0, 240),
-      heading1: heading(30, 320, 160),
-      heading2: heading(25, 240, 120),
-    },
-    paragraphStyles: [{
-      // Named explicitly as well as in the document defaults: some readers ignore
-      // the defaults and fall back to their own font otherwise.
-      id: 'Normal', name: 'Normal', quickFormat: true,
-      run: { font: BODY_FONT, size: 22, color: '000000' },
-      paragraph: { spacing: { after: 160, line: 276 } },
-    }, {
-      id: 'Caption', name: 'Caption', basedOn: 'Normal', next: 'Normal',
-      quickFormat: true,
-      run: { font: BODY_FONT, size: 19, italics: true, color: '333333' },
-      paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 240 } },
-    }],
-  },
-  sections: [{
-    properties: { type: SectionType.CONTINUOUS },
-    footers: {
-      default: new Footer({
-        children: [new Paragraph({
-          alignment: AlignmentType.CENTER,
-          children: [new TextRun({ children: [PageNumber.CURRENT], font: BODY_FONT, size: 18 })],
-        })],
-      }),
-    },
-    children: [...cover, ...frontMatter, ...body],
-  }],
-});
-
-Packer.toBuffer(doc).then((buffer) => {
-  const out = path.join(ROOT, 'docs', 'report', 'MOD004883-Component2-Report.docx');
-  fs.writeFileSync(out, buffer);
-  console.log('written: ' + out);
-});
+write('A Single-Player Battleship Game in Java',
+    [...cover, ...frontMatter, ...body],
+    'docs/report/MOD004883-Component2-Report.docx');
