@@ -49,6 +49,7 @@ states reached are in `docs/screenshots/`.
 | F7 | Click after victory | Nothing happens | Pass; the grid is disabled |
 | F8 | Press New Game | Board and counters cleared, new fleet generated | Pass, Figure 6 |
 | F9 | Count the fleet revealed at the end | 1 line of 4, 2 of 3, 3 of 2, none touching | Pass, Figure 4 |
+| F10 | Win a second game | A different fleet in different squares | Pass, Figure 11 |
 
 ## Defects found by functional testing
 
