@@ -22,22 +22,31 @@ does not, and whether it is worth restoring if the word limit allows.
 
 ## Sections
 
-| # | File | Marks | Target words | Status |
+| # | File | Marks | Words | Status |
 |---|---|---|---|---|
-| 1 | [Introduction](01-introduction.md) | part of 5% | 120 | Complete |
-| 2 | [Requirements and planning](02-requirements-and-planning.md) | 25% | 450 | Complete, with Figures 1, 2 and 3 |
-| 3 | [Design decisions](03-design-decisions.md) | part of 25% | 250 | Complete |
-| 4 | [Implementation](04-implementation.md) | 10% | 300 | Complete, with Figure 4 |
-| 5 | [Screenshots](05-screenshots.md) | part of 10% | 100 | Complete; ten captured figures |
-| 6 | [Testing](06-testing.md) | 15% | 300 | Complete; unit and functional |
-| 7 | [Critical evaluation](07-critical-evaluation.md) | 15% | 300 | Complete |
-| 8 | [Conclusion](08-conclusion.md) | part of 5% | 80 | Complete |
+| 1 | [Introduction](01-introduction.md) | part of 5% | 96 | Complete |
+| 2 | [Requirements and planning](02-requirements-and-planning.md) | 25% | 404 | Complete, with Figures 1, 2 and 3 |
+| 3 | [Design decisions](03-design-decisions.md) | part of 25% | 287 | Complete |
+| 4 | [Implementation](04-implementation.md) | 10% | 341 | Complete, with Figure 4 |
+| 5 | [Screenshots](05-screenshots.md) | part of 10% | 36 + captions | Complete; ten captured figures |
+| 6 | [Testing](06-testing.md) | 15% | 370 | Complete; unit and functional |
+| 7 | [Critical evaluation](07-critical-evaluation.md) | 15% | 404 | Complete |
+| 8 | [Conclusion](08-conclusion.md) | part of 5% | 72 | Complete |
 | 9 | [References](09-references.md) | part of 5% | — | Complete (Harvard; style to confirm) |
 | A | [Interview questions](appendix-a-interview-questions.md) | 10% | ~600 | Questions obtained; **answers must be written by the student** |
 | B | [Functional test cases](appendix-b-functional-tests.md) | part of 15% | — | Complete; fifteen cases |
 | C | [Object-oriented concepts](appendix-c-oop-concepts.md) | part of 10% | — | Complete; the table moved out of 4.2 |
 
-Run `./wordcount.sh` from this folder to see the current length of each section.
+**Sections 1 to 8 are generated from the build scripts, not hand-edited.** Their
+prose is the text that goes into the Word document, so the two cannot drift: edit
+`build-docx.js` (English) and `build-docx-uz.js` (Uzbek), then regenerate. The Uzbek
+block in each file is now the same translation the Uzbek document carries, rather
+than the separate longer commentary it held before. Section 9 and the appendices are
+still hand-written.
+
+Run `./wordcount.sh` from this folder to see the current length of each file. Those
+numbers include the headings and the figure captions, so they run higher than the
+document word count given below.
 
 ## Word limit — verified
 
@@ -57,24 +66,47 @@ figure captions live in the document rather than in section 5.
 
 | Measure | Words |
 | --- | --- |
-| Sections 1 to 8 of the Word document | **2,986** |
+| Sections 1 to 8 of the Word document | **2,010** |
 | The fourteen figure captions | 472 |
 | References and Appendices A, B and C | not counted |
 
-That is inside the stated maximum of 3,000, with about fifty words of margin, and
-above the recommended 2,000. Adding the difficulty setting took the document to 3,614
-words, so a trimming pass was needed: the concepts table moved from section 4.2 to
-Appendix C, as the functional test table had already moved to Appendix B, and every
-section was tightened. The restatement of the requirements in section 2.1 was
-shortened rather than cut, because planning carries 25% of the mark and that paragraph
-is the evidence that the brief was read closely.
+The document was first written to the 3,000-word maximum and reached 2,986. It has
+since been cut to the **recommended 1,500–2,000**, which is the figure the module
+leader states, on the reasoning that words over the recommendation earn nothing and
+cost marks under report quality.
+
+The cut removed restatement, not analysis. Section 5 lost its commentary because the
+ten captions already carry it; sections 3 and 4 lost the per-class narration that
+Figure 4 and Appendix C show more compactly; the paragraph in section 2.1 that
+restates the requirements was kept almost whole, because planning carries 25% of the
+mark and that paragraph is the evidence the brief was read closely. Testing and
+critical evaluation, 15% each, kept every argument and lost only hedging.
+
+| Section | Marks | Before | After |
+| --- | --- | --- | --- |
+| 1 Introduction | part of 5% | 124 | 96 |
+| 2 Requirements and planning | 25% | 592 | 404 |
+| 3 Design decisions | part of 25% | 417 | 287 |
+| 4 Implementation | 10% | 591 | 341 |
+| 5 Screenshots | part of 10% | 58 | 36 |
+| 6 Testing | 15% | 520 | 370 |
+| 7 Critical evaluation | 15% | 589 | 404 |
+| 8 Conclusion | part of 5% | 95 | 72 |
+| **Total** | | **2,986** | **2,010** |
+
+Run `node docs/report/build-docx.js "2,010"` from the repository root to rebuild; the
+argument is only the figure printed on the cover. To measure the sections again, count
+the `h1`/`h2`/`p` strings of sections 1 to 8 in `build-docx.js`: `wordcount.sh` counts
+the Markdown files, which include the captions and the headings and so give a larger
+number.
 
 ## Still to obtain
 
 1. The exact submission deadline. Only "end of Week 12" is stated in the Week 1
    slides.
 2. Whether captions, tables, references and the appendix count towards the word
-   limit. The limit itself is now confirmed.
+   limit. The limit itself is now confirmed. This matters less than it did at 2,986
+   words, but Appendix A alone is about 920 words, so it still changes the answer.
 3. Whether "two ships do not touch" is intended to include diagonal contact. This
    project assumes it does and says so explicitly.
 
@@ -97,8 +129,11 @@ rather than edited by hand. Everything that decides how a page looks lives in
 one document does not change the other** — the translation has to be edited by hand
 to match:
 
-    NODE_PATH=<folder containing node_modules> node docs/report/build-docx.js "2,986"
-    NODE_PATH=<folder containing node_modules> node docs/report/build-docx-uz.js
+    NODE_PATH=<folder containing node_modules> node docs/report/build-docx.js "2,010"
+    NODE_PATH=<folder containing node_modules> node docs/report/build-docx-uz.js "2,010"
+
+After a change to either script, regenerate the Markdown sections from it as well, so
+the files in this folder keep saying what the documents say.
 
 **On first opening it in Word, let Word update the fields.** The contents list, the
 table of figures and the figure numbers are fields; until they are updated the
@@ -212,3 +247,9 @@ remains the restatement of the requirements in section 2.1 — kept so far becau
 planning carries 25% of the mark. If the module leader confirms that captions and
 appendices do count towards the limit, a much larger trim is needed and that question
 should be asked before any more is written.
+
+> **Superseded on 5 December 2026.** The limit was the wrong target: the module
+> leader gives 2,000 as the figure to write to, and 3,000 only as the ceiling. The
+> report was cut to 2,010 words, so the trim described above as a future option has
+> now been made, and more besides. See the entry for that date in the development
+> log.

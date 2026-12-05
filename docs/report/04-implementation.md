@@ -6,71 +6,46 @@
 
 ## 4.1 How the application is built
 
-Fourteen classes, counting the entry point, sit in the four layers described in
-section 3.
+Fourteen classes sit in the four layers described in section 3. `Coordinate` is
+an immutable square location overriding `equals` and `hashCode`, without which a
+repeated shot would not be recognised. The `Ship` constructor rejects anything
+that is not a straight unbroken line of the right length. `Board` owns the ships
+and the shot history and is the sole authority on placement, rejecting any
+square out of bounds or within one row and one column of an existing ship: that
+is how the diagonal rule is enforced.
 
-In the model, `Coordinate` is an immutable square location overriding `equals`
-and `hashCode`, without which a repeated shot would not be recognised. `Ship`
-holds its type, its squares and the squares hit so far, and its constructor
-rejects anything that is not a straight unbroken line of the right length, so a
-ship cannot exist in an invalid state. `Board` owns the ships and the shot
-history and is the sole authority on placement, rejecting any square out of
-bounds or within one row and one column of an existing ship, which is how the
-diagonal rule is enforced. `Difficulty` pairs a board size with a shot limit,
-and `ShipStatus` records one ship’s type and condition so the fleet can be
-listed without its positions leaving `Board`.
-
-`RandomShipPlacer` builds a fleet, longest ship first, since placing the four-
-square Battleship on an empty board wastes far fewer attempts. Retrying is
-bounded, and exhaustion raises an exception rather than looping.
-`GameController` starts games at a chosen setting, passes shots to the board,
-counts shots and hits, and decides whether a game has been won, lost on the shot
-limit, or neither.
-
-The interface is four classes. `CellStyle` returns the colour and mark for one
-square and touches no component, which lets the required colours be checked with
-no display. `BoardPanel` draws the labelled grid and reports a click through a
-listener interface of its own. `FleetPanel` lists the enemy ships and the
-counts. `GameWindow` assembles them, holds the toolbar and the status line, and
-redraws both panels after every shot.
-
-Two faults appeared only when the finished application was run, both concerning
-the mark drawn on a square rather than its colour; they are described in section
-6.2.
+`RandomShipPlacer` builds a fleet longest ship first, since placing the
+four-square Battleship on an empty board wastes far fewer attempts; exhaustion
+raises an exception rather than looping. `GameController` passes shots to the
+board, counts shots and hits, and decides whether a game has been won, lost on
+the shot limit, or neither. In the interface, `CellStyle` returns the colour and
+mark for one square and touches no component, so the required colours can be
+checked with no display, while `BoardPanel` draws the labelled grid and reports
+a click through a listener interface of its own.
 
 ## 4.2 Object-oriented concepts
 
-Twelve of the concepts the brief lists are demonstrated. Appendix C ties each
-one to the place in the code where it appears; the three that are absent are
-explained in section 7.4.
+Appendix C ties twelve of the concepts the brief lists to the code; the three
+absent are explained in section 7.4.
 
 ## 4.3 Final class model
 
-*Figure 4 — `docs/diagrams/figure-D-final-class-model.png`*
+> **Figure 1** — Class model of the final code. Compare with Figure 3: eight
+classes were added, and every dependency still points inwards.
 
-The finished model has fourteen classes where the plan had six. Four are the
-enums `ShipType`, `ShotResult` and `Difficulty` and the value object
-`ShipStatus`; three more are `CellStyle` and the two panels the window is built
-from; the last is `App`, the entry point. Every dependency still runs inwards,
-from the window to the controller to the board, and nothing in the model knows
-about Swing.
+The finished model has fourteen classes where the plan had six. Every dependency
+still runs inwards, and nothing in the model knows about Swing.
 
 ## 4.4 Differences from the initial plan
 
-Five changes were made. The plan left open whether ship types should be
-subclasses; one class composed with an enum was used instead, for the reason in
-section 3. The plan expected JUnit; plain Java harnesses were used, leaving no
-dependencies, at the cost given in section 6.2. The plan did not say where the
-game-over guard would live; it went to the controller once the difference
-between a session fact and a grid rule became clear. The plan also treated the
-interface as one class, and it became four.
-
-The fifth change is the one the plan argued against. Difficulty levels were
-listed as deferred in section 2.1, and were added once the rest of the game was
-finished and its checks were passing, because the cost turned out to be small:
-`Board` already took its size as a constructor argument and that argument was
-already tested. Deferring it was still the right decision at the time, since the
-work that made it cheap had not been done yet.
+Five changes were made. Ship types became one class composed with an enum rather
+than subclasses. JUnit gave way to plain Java harnesses, at the cost given in
+section 7.3. The game-over guard went to the controller, once the difference
+between a session fact and a grid rule became clear. The interface, planned as
+one class, became four. The fifth is the change the plan argued against:
+difficulty levels, deferred in section 2.1, were added once the rest was
+finished, because `Board` already took its size as a constructor argument that
+was already tested.
 
 <!-- UZ -->
 
@@ -78,66 +53,47 @@ work that made it cheap had not been done yet.
 
 ## O'zbekcha (tekshirish uchun — hisobotga kirmaydi)
 
-### 4.1 Ilova qanday qurilgan
+## 4.1 Ilova qanday qurilgan
 
-O'n to'rt klass (kirish nuqtasi bilan birga) 3-bo'limda tasvirlangan to'rt qatlamda
-joylashgan.
+3-bo'limda tasvirlangan to'rt qatlamda o'n to'rtta klass joylashgan.
+`Coordinate` - `equals` va `hashCode` ni qayta aniqlagan o'zgarmas katak
+manzili; ularsiz takroriy o'q tanib olinmas edi. `Ship` konstruktori kerakli
+uzunlikdagi to'g'ri, uzluksiz chiziq bo'lmagan har qanday narsani rad etadi.
+`Board` kemalar va o'qlar tarixiga egalik qiladi va joylashuv bo'yicha yagona
+hokimiyat: chegaradan tashqaridagi yoki mavjud kemadan bir qator va bir ustun
+ichidagi har qanday katakni rad etadi - diagonal qoida aynan shunday
+majburlanadi.
 
-Modelda `Coordinate` — `equals` va `hashCode` ni qayta aniqlagan o'zgarmas katak
-manzili; busiz takroriy o'q tanib olinmas edi. `Ship` o'z turini, kataklarini va shu
-paytgacha tegilgan kataklarni saqlaydi, va uning konstruktori to'g'ri uzunlikdagi
-to'g'ri, uzluksiz chiziq bo'lmagan hamma narsani rad etadi — shuning uchun noto'g'ri
-holatdagi kema umuman mavjud bo'la olmaydi. `Board` kemalar va o'qlar tarixiga
-egalik qiladi va joylashuv bo'yicha yagona hokimiyat: chegaradan tashqaridagi yoki
-mavjud kemadan bir qator va bir ustun ichidagi har qanday katakni rad etadi — diagonal
-qoida aynan shunday majburlanadi.
+`RandomShipPlacer` flotni eng uzun kemadan boshlab quradi, chunki to'rt katakli
+Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi; urinishlar
+tugaganda cheksiz aylanish emas, istisno chiqariladi. `GameController` o'qlarni
+taxtaga uzatadi, o'q va tegishlarni sanaydi, hamda o'yin yutilganmi, o'q
+chegarasida yutqazilganmi yoki hali davom etayotganini hal qiladi. Interfeysda
+`CellStyle` bitta katakning rangi va belgisini qaytaradi va hech qanday
+komponentga tegmaydi, shuning uchun talab qilingan ranglarni displeysiz
+tekshirish mumkin; `BoardPanel` esa yorliqlangan to'rni chizadi va bosishni
+o'zining listener interfeysi orqali xabar qiladi.
 
-`RandomShipPlacer` flotni quradi, eng uzun kemadan boshlab, chunki to'rt katakli
-Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi. Qayta urinish har
-kema va har taxta uchun cheklangan, va urinishlar tugaganda cheksiz aylanish emas,
-istisno chiqariladi. `GameController` o'yinni boshlaydi va qayta boshlaydi, o'qlarni
-taxtaga uzatadi, o'q va tegishlarni alohida sanaydi, va flot yo'q qilingach keyingi
-o'qlarni rad etadi.
+## 4.2 Obyektga yo'naltirilgan tushunchalar
 
-Interfeysda `CellStyle` bitta katakning rangi va belgisini qaytaradi va hech qanday
-komponentga tegmaydi — aynan shu talab qilingan ranglarni displeysiz tekshirish
-imkonini beradi. `GameWindow` har bir katakka o'z pozitsiyasini xabar qiluvchi listener
-beradi va har o'qdan keyin to'rni kontroller holatidan qayta chizadi.
+Ilova C topshiriq sanagan tushunchalardan o'n ikkitasini kodga bog'laydi; yo'q
+uchtasi 7.4-bo'limda izohlangan.
 
-### 4.2 Ishlatilgan OOP tushunchalari
+## 4.3 Yakuniy class modeli
 
-**Encapsulation:** hamma maydon private, kolleksiyalar nusxalanib kiradi va
-o'zgartirib bo'lmaydigan holda qaytadi, kemalar hech qachon oshkor qilinmaydi.
-**Abstraction:** `ShipType` va `ShotResult` dasturga kerak narsani nomlaydi, qanday
-saqlanishini oshkor qilmasdan. **Inheritance:** `GameWindow extends JFrame`.
-**Polymorphism:** Swing listener va komponentlarni ularning e'lon qilingan turlari
-orqali ishlatadi. **Interfaces:** har katakda `ActionListener`. **State:** kemaning
-tegishlari va o'qlar tarixi. **Constructors:** to'g'rilikni kafolatlash uchun.
-**Overloading:** `Board` ning ikkita konstruktori. **Overriding:** `equals`,
-`hashCode`, `toString`. **Architectural pattern:** MVC. **Kolleksiya tanlovi:**
-pozitsiyalar uchun list, chunki tartib muhim; tegishlar uchun set, chunki katakka bir
-marta tegiladi; tarix uchun map, chunki takror qoidasi kalit bor-yo'qligi masalasi.
+> **Rasm 1** — Yakuniy kodning class modeli. 3-rasm bilan solishtiring: sakkizta
+klass qo'shilgan, lekin har bir bog'liqlik hamon ichkariga yo'nalgan.
 
-Abstract class, ataylab qo'yilgan design pattern va mutator metodlar yo'q; har biri
-7.4-bo'limda izohlangan.
+Tayyor modelda o'n to'rtta klass bor, rejada oltita edi. Har bir bog'liqlik
+hamon ichkariga yo'naladi, modelda esa Swing haqida hech narsa yo'q.
 
-### 4.3 Yakuniy class model
+## 4.4 Dastlabki rejadan farqlar
 
-Tayyor modelda 14 klass bor, rejada 6 ta edi. Qo'shilganlar: `ShipType`, `ShotResult`,
-`Difficulty` enum'lari, `ShipStatus` qiymat obyekti, `CellStyle` va oyna qurilgan ikkita
-panel, hamda `App`. Bog'liqliklar yo'nalishi hamon ichkariga qarab boradi va modelda
-Swing haqida hech narsa yo'q.
-
-### 4.4 Dastlabki rejadan farqlar
-
-Beshta o'zgarish qilindi. Reja kema turlari subclass bo'ladimi degan savolni ochiq
-qoldirgan edi; buning o'rniga enum bilan birikkan bitta klass ishlatildi (sabab
-3-bo'limda). Reja JUnit kutgan edi; o'rniga oddiy Java harness'lar ishlatildi, bu
-hech qanday tashqi bog'liqlik qoldirmadi — narxi 6.2-da. Reja o'yin tugaganini
-tekshiruvchi qulf qayerda turishini aytmagan edi; u kontrollerga ketdi, sessiya fakti
-bilan to'r qoidasi orasidagi farq aniq bo'lgach. Reja interfeysni bitta klass deb hisoblagan edi, u to'rtta
-bo'ldi. Beshinchi o'zgarish — rejaga zid bo'lgani: 2.1-da "keyinga qoldirildi" deb
-yozilgan qiyinlik darajalari qolgan hammasi tugab, testlari o'tgandan keyin qo'shildi.
-Qaror o'zgardi, chunki narxi arzon chiqdi: `Board` allaqachon o'lchamni konstruktor
-orqali olardi va bu allaqachon testlangan edi. Lekin o'sha paytda uni keyinga qoldirish
-hamon to'g'ri qaror edi — uni arzon qilgan ish hali bajarilmagan edi.
+Beshta o'zgarish qilindi. Kema turlari subclass emas, enum bilan birikkan bitta
+klass bo'ldi. JUnit o'rnini oddiy Java harness'lari egalladi, uning narxi
+7.3-bo'limda. O'yin tugaganini tekshiruvchi qulf, sessiya fakti bilan to'r
+qoidasi orasidagi farq aniq bo'lgach, kontrollerga ketdi. Bitta klass deb
+rejalashtirilgan interfeys to'rtta bo'ldi. Beshinchisi - rejaning o'zi qarshi
+chiqqani: 2.1-bo'limda keyinga qoldirilgan qiyinlik darajalari qolgan ish
+tugagach qo'shildi, chunki `Board` allaqachon o'z o'lchamini konstruktor
+argumenti sifatida olardi va u argument allaqachon testlangan edi.

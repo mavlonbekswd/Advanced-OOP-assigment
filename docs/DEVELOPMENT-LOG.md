@@ -285,3 +285,55 @@ sequences from running into each other.
 The translation is a translation, not a second source: nothing checks that the two
 stay in step, so a change to one has to be made in the other by hand. That is
 recorded in REPORT.md next to the build commands, where it will be seen.
+
+## 5 December 2026 — the report cut from 2,986 words to 2,010
+
+The report had been written against the 3,000-word maximum. The module leader states
+the recommendation, 2,000, and that is the figure the report is now written to. Words
+above the recommendation earn nothing and cost marks under report quality, so the
+maximum was the wrong target to have aimed at.
+
+The cut removed restatement rather than analysis, and was taken from the sections
+that carry the fewest marks. Section 5 lost its commentary, because the ten captions
+already say what it was saying. Sections 3 and 4, together ten per cent of the mark,
+lost the per-class narration that Figure 4 and Appendix C show more compactly.
+Testing and critical evaluation, fifteen per cent each, kept every argument and lost
+only hedging; the paragraph in section 2.1 that restates the requirements was kept
+almost whole, because planning carries twenty-five per cent and that paragraph is the
+evidence the brief was read closely.
+
+| Section | Marks | Before | After |
+| --- | --- | --- | --- |
+| 1 Introduction | part of 5% | 124 | 96 |
+| 2 Requirements and planning | 25% | 592 | 404 |
+| 3 Design decisions | part of 25% | 417 | 287 |
+| 4 Implementation | 10% | 591 | 341 |
+| 5 Screenshots | part of 10% | 58 | 36 |
+| 6 Testing | 15% | 520 | 370 |
+| 7 Critical evaluation | 15% | 589 | 404 |
+| 8 Conclusion | part of 5% | 95 | 72 |
+| **Total** | | **2,986** | **2,010** |
+
+Two things were corrected rather than shortened. Sections 4.2 and 7.4 and Appendix C
+all said the brief lists fourteen object-oriented concepts, of which twelve are
+demonstrated and three are absent; twelve and three make fifteen, so one of those
+figures was wrong and the brief itself is not in this repository to settle which.
+The claim about the total has been dropped from all three places. What can be
+verified is what remains: Appendix C lists twelve concepts and names them, and
+section 7.4 names the three that are absent.
+
+The Uzbek translation was cut to match, paragraph for paragraph, and now stands at
+1,675 words; Uzbek says in fewer words what English needs more of, so the two counts
+are not meant to agree.
+
+Section files 1 to 8 are now generated from the two build scripts rather than
+hand-edited. They had been a separate copy of the same prose, with a separate and
+longer Uzbek commentary, and a cut of this size would have left the two diverged. The
+scripts are now the single source, and each Markdown file carries the English that
+goes into the document followed by the same Uzbek the translation carries.
+
+The game itself was not changed. The mathsisfun Battleship game was played through
+for comparison: it is two-sided, with the computer firing back, and the player drags
+their own ships into place. Neither is in Part A of the brief, and neither was added.
+It has no coordinate labels, no grid lines, and text in its options panel that cannot
+be read against its background, all of which this project does better.

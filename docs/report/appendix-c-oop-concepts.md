@@ -1,6 +1,6 @@
 # Appendix C — Object-Oriented Concepts in This Project
 
-*These are the concepts discussed in sections 4.2 and 7.4. Twelve of the fourteen the
+*These are the concepts discussed in sections 4.2 and 7.4. Twelve of the ones the
 brief lists are demonstrated; the three absent ones are explained in section 7.4.*
 
 ---
