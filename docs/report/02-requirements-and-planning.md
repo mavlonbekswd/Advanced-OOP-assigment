@@ -15,8 +15,8 @@ The brief also lists extensions that lift a submission above a basic game of
 fixed positions and typed coordinates. Random placement and a mouse-controlled
 interface were chosen at this stage; difficulty levels and two-player play were
 deferred, because a smaller application that works completely was judged more
-valuable than a larger unfinished one. Difficulty levels were in fact added
-later, as section 4.4 records.
+valuable than a larger unfinished one. Difficulty was in fact added later, as
+section 4.4 records.
 
 Two points required a decision. The brief says ships must not touch but not
 whether meeting at a corner counts; this project treats diagonal contact as
@@ -48,7 +48,7 @@ The diagram follows one shot: the player clicks a square, the window asks the
 controller to shoot, and the controller either refuses because the game is over
 or passes the coordinate to the board, which answers with one of four outcomes.
 Both alternatives are shown because the duplicate-shot rule and the end of the
-game are where most of the controller behaviour lives.
+game are where most of the controller lives.
 
 > **Figure 2** — Initial sequence model for a single shot, including the
 duplicate-shot and game-over alternatives.

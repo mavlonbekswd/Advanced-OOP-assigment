@@ -9,9 +9,9 @@
 Every requirement from the brief is met, and three of the extensions it lists
 work: random placement, a mouse-controlled interface and difficulty levels. The
 strongest evidence for the placement rules is Figure 8: when the fleet is
-destroyed its sixteen squares can be counted on screen, confirming by eye a
-requirement otherwise visible only to automated checks. Figures 11, 13 and 14
-add the evidence for random placement and for a game lost on the shot limit.
+destroyed its sixteen squares can be counted on screen, confirming by eye what
+is otherwise visible only to automated checks. Figures 11, 13 and 14 cover
+random placement and a game lost on the shot limit.
 
 One requirement was interpreted rather than simply met: the brief does not say
 whether ships meeting at a corner are touching. Treating diagonal contact as
@@ -21,9 +21,11 @@ under the looser one.
 ## 7.2 Was a plan made, and was it followed?
 
 A planning document was written before any code existed and preserved unchanged,
-and the order of work followed it; a development log records what was done at
-each stage, including what went wrong. Five differences from the plan are
-recorded in section 4.4 with their reasons.
+and the order of work followed it: `Ship` on 14 November, `Board` on the 15th,
+the generator, the controller and the interface on the 18th, and the difficulty
+setting on the 19th. A development log records what was done at each stage,
+including what went wrong. Five differences from the plan are recorded in
+section 4.4 with their reasons.
 
 ## 7.3 Limitations
 
@@ -35,14 +37,14 @@ risk in that.
 
 `Board` does not enforce the fleet composition, accepting any ships that fit the
 placement rules, so a future caller could build a wrong fleet unchallenged.
-Nothing is saved, so closing the window loses the game, and two-player play has
-not been attempted. When a ship sinks, only the square that finished it turns
-the darker red.
+Nothing is saved, so closing the window loses the game, and two-player play was
+not attempted. When a ship sinks, only the square that finished it turns the
+darker red.
 
 ## 7.4 Object-oriented concepts
 
 The brief expects most but not all of the concepts it lists; twelve are
-demonstrated and set out in Appendix C. Three are absent by decision: no
+demonstrated and set out in section 4.2. Three are absent by decision: no
 abstract class, because nowhere do two implementations share partial behaviour;
 no deliberate design pattern, the observer relationship between a button and its
 listener coming from Swing; and almost no mutators, because coordinates and ship
@@ -78,9 +80,11 @@ yumshoqroq talqinda ham qonuniy bo'ladi.
 ## 7.2 Reja tuzilganmi va unga amal qilinganmi?
 
 Rejalashtirish hujjati kod mavjud bo'lishidan oldin yozilgan va o'zgarishsiz
-saqlangan, ish tartibi unga amal qildi; rivojlanish jurnali har bosqichda nima
-qilinganini, jumladan nima noto'g'ri ketganini yozib bordi. Rejadan beshta farq
-4.4-bo'limda sabablari bilan qayd etilgan.
+saqlangan, ish tartibi unga amal qildi: `Ship` 14-noyabr, `Board` 15-noyabr,
+generator, kontroller va interfeys 18-noyabr, qiyinlik darajasi 19-noyabr;
+rivojlanish jurnali har bosqichda nima qilinganini, jumladan nima noto'g'ri
+ketganini yozib bordi. Rejadan beshta farq 4.4-bo'limda sabablari bilan qayd
+etilgan.
 
 ## 7.3 Cheklovlar
 
@@ -99,8 +103,8 @@ cho'kkanda faqat uni yakunlagan katak to'qroq qizil bo'ladi.
 ## 7.4 Obyektga yo'naltirilgan tushunchalar
 
 Topshiriq o'zi sanagan tushunchalarning ko'pini kutadi, lekin hammasini emas;
-shulardan o'n ikkitasi namoyish etilgan va Ilova C da keltirilgan. Uchtasi qaror
-bilan yo'q: abstract class ishlatilmagan, chunki hech qayerda ikkita
+shulardan o'n ikkitasi namoyish etilgan va 4.2-bo'limda keltirilgan. Uchtasi
+qaror bilan yo'q: abstract class ishlatilmagan, chunki hech qayerda ikkita
 implementatsiya qisman xulqni baham ko'rmaydi; ataylab design pattern
 kiritilmagan, tugma va uning listener'i orasidagi observer munosabati Swing'dan
 keladi; mutator metodlar esa deyarli yo'q, chunki koordinatalar va kema

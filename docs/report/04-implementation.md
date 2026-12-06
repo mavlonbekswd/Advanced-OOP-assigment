@@ -6,27 +6,43 @@
 
 ## 4.1 How the application is built
 
-Fourteen classes sit in the four layers described in section 3. `Coordinate` is
-an immutable square location overriding `equals` and `hashCode`, without which a
-repeated shot would not be recognised. The `Ship` constructor rejects anything
-that is not a straight unbroken line of the right length. `Board` owns the ships
-and the shot history and is the sole authority on placement, rejecting any
-square out of bounds or within one row and one column of an existing ship: that
-is how the diagonal rule is enforced.
+Fourteen classes, 1,866 lines of Java, sit in the four layers described in
+section 3. `Coordinate` is an immutable square location overriding `equals` and
+`hashCode`, without which a repeated shot would not be recognised. The `Ship`
+constructor rejects anything that is not a straight unbroken line of the right
+length. `Board` owns the ships and the shot history and is the sole authority on
+placement, rejecting any square out of bounds or within one row and one column
+of an existing ship: that is how the diagonal rule is enforced.
 
 `RandomShipPlacer` builds a fleet longest ship first, since placing the
-four-square Battleship on an empty board wastes far fewer attempts; exhaustion
-raises an exception rather than looping. `GameController` passes shots to the
-board, counts shots and hits, and decides whether a game has been won, lost on
-the shot limit, or neither. In the interface, `CellStyle` returns the colour and
-mark for one square and touches no component, so the required colours can be
-checked with no display, while `BoardPanel` draws the labelled grid and reports
-a click through a listener interface of its own.
+four-square Battleship on an empty board wastes far fewer attempts. It allows a
+ship two hundred attempts and the whole fleet a hundred restarts, and raises an
+exception when those run out rather than looping. `GameController` passes shots
+to the board, counts shots and hits, and decides whether a game has been won,
+lost on the shot limit, or neither. In the interface, `CellStyle` returns the
+colour and mark for one square and touches no component, so the required colours
+can be checked with no display, while `BoardPanel` draws the labelled grid and
+reports a click through a listener interface of its own.
 
 ## 4.2 Object-oriented concepts
 
-Appendix C ties twelve of the concepts the brief lists to the code; the three
-absent are explained in section 7.4.
+Twelve of the concepts the brief lists are demonstrated. The table below names
+where each appears; the three that are absent are explained in section 7.4.
+
+| Concept | Where it appears in this project |
+| --- | --- |
+| Encapsulation | Every field private; collections copied in and returned unmodifiable; ships never exposed, even when the fleet is listed |
+| Abstraction | `ShipType`, `ShotResult` and `Difficulty` name what the program needs without revealing storage |
+| Inheritance | `GameWindow` extends `JFrame` |
+| Polymorphism | Swing handles listeners and components through their declared types |
+| Interfaces | `BoardPanel` declares its own `ShotListener`, so the grid reports a click without knowing what one means |
+| State | A ship’s hits, and the board’s shot history |
+| Constructors | Used to guarantee validity: an invalid `Ship` cannot be created |
+| Overloading | Two `Board` constructors, two `createBoard` methods and two `newGame` methods |
+| Overriding | `equals`, `hashCode` and `toString` on `Coordinate`; `toString` on `Difficulty` so a combo box needs no renderer |
+| Architectural pattern | Model-View-Controller across the four packages |
+| Collections | A list for positions (order matters), a set for hits (a square is struck once), a map for history (the duplicate rule is key presence) |
+| Exceptions | Invalid arguments, a shot at a finished game and an exhausted generator are all refused |
 
 ## 4.3 Final class model
 
@@ -55,29 +71,46 @@ was already tested.
 
 ## 4.1 Ilova qanday qurilgan
 
-3-bo'limda tasvirlangan to'rt qatlamda o'n to'rtta klass joylashgan.
-`Coordinate` - `equals` va `hashCode` ni qayta aniqlagan o'zgarmas katak
-manzili; ularsiz takroriy o'q tanib olinmas edi. `Ship` konstruktori kerakli
-uzunlikdagi to'g'ri, uzluksiz chiziq bo'lmagan har qanday narsani rad etadi.
-`Board` kemalar va o'qlar tarixiga egalik qiladi va joylashuv bo'yicha yagona
-hokimiyat: chegaradan tashqaridagi yoki mavjud kemadan bir qator va bir ustun
-ichidagi har qanday katakni rad etadi - diagonal qoida aynan shunday
+3-bo'limda tasvirlangan to'rt qatlamda o'n to'rtta klass, 1,866 qator Java kodi
+joylashgan. `Coordinate` - `equals` va `hashCode` ni qayta aniqlagan o'zgarmas
+katak manzili; ularsiz takroriy o'q tanib olinmas edi. `Ship` konstruktori
+kerakli uzunlikdagi to'g'ri, uzluksiz chiziq bo'lmagan har qanday narsani rad
+etadi. `Board` kemalar va o'qlar tarixiga egalik qiladi va joylashuv bo'yicha
+yagona hokimiyat: chegaradan tashqaridagi yoki mavjud kemadan bir qator va bir
+ustun ichidagi har qanday katakni rad etadi - diagonal qoida aynan shunday
 majburlanadi.
 
 `RandomShipPlacer` flotni eng uzun kemadan boshlab quradi, chunki to'rt katakli
-Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi; urinishlar
-tugaganda cheksiz aylanish emas, istisno chiqariladi. `GameController` o'qlarni
-taxtaga uzatadi, o'q va tegishlarni sanaydi, hamda o'yin yutilganmi, o'q
-chegarasida yutqazilganmi yoki hali davom etayotganini hal qiladi. Interfeysda
-`CellStyle` bitta katakning rangi va belgisini qaytaradi va hech qanday
-komponentga tegmaydi, shuning uchun talab qilingan ranglarni displeysiz
-tekshirish mumkin; `BoardPanel` esa yorliqlangan to'rni chizadi va bosishni
-o'zining listener interfeysi orqali xabar qiladi.
+Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi. Bitta kemaga
+ikki yuz urinish, butun flotga yuz marta qayta boshlash beriladi; ular tugaganda
+cheksiz aylanish emas, istisno chiqariladi. `GameController` o'qlarni taxtaga
+uzatadi, o'q va tegishlarni sanaydi, hamda o'yin yutilganmi, o'q chegarasida
+yutqazilganmi yoki hali davom etayotganini hal qiladi. Interfeysda `CellStyle`
+bitta katakning rangi va belgisini qaytaradi va hech qanday komponentga
+tegmaydi, shuning uchun talab qilingan ranglarni displeysiz tekshirish mumkin;
+`BoardPanel` esa yorliqlangan to'rni chizadi va bosishni o'zining listener
+interfeysi orqali xabar qiladi.
 
 ## 4.2 Obyektga yo'naltirilgan tushunchalar
 
-Ilova C topshiriq sanagan tushunchalardan o'n ikkitasini kodga bog'laydi; yo'q
-uchtasi 7.4-bo'limda izohlangan.
+Topshiriq sanagan tushunchalardan o'n ikkitasi namoyish etilgan. Quyidagi jadval
+har birining kodda qayerda uchrashini ko'rsatadi; yo'q uchtasi 7.4-bo'limda
+izohlangan.
+
+| Tushuncha | Loyihada qayerda uchraydi |
+| --- | --- |
+| Encapsulation | Har bir maydon private, kolleksiyalar nusxalanib kiradi va o'zgartirib bo'lmaydigan holda qaytadi; flot ro'yxatlanganda ham kemalar oshkor qilinmaydi |
+| Abstraction | `ShipType`, `ShotResult` va `Difficulty` dasturga kerak narsani nomlaydi, qanday saqlanishini oshkor qilmasdan |
+| Inheritance | `GameWindow` klassi `JFrame` dan meros oladi |
+| Polymorphism | Swing listener va komponentlarni ularning e'lon qilingan turlari orqali ishlatadi |
+| Interfaces | `BoardPanel` o'zining `ShotListener` interfeysini e'lon qiladi, shunda to'r bosishni uning ma'nosini bilmasdan xabar qila oladi; har katakda `ActionListener` ham bor |
+| State | Kemaning tegishlari va taxtaning o'qlar tarixi |
+| Constructors | To'g'rilikni kafolatlash uchun: noto'g'ri `Ship` yaratib bo'lmaydi |
+| Overloading | `Board` ning ikkita konstruktori, ikkita `createBoard` va ikkita `newGame` metodi |
+| Overriding | `Coordinate` da `equals`, `hashCode` va `toString`; `Difficulty` da `toString`, shunda combo box'ga renderer kerak bo'lmaydi |
+| Architectural pattern | To'rt paket bo'ylab Model-View-Controller |
+| Collections | Pozitsiyalar uchun list, chunki tartib muhim; tegishlar uchun set, chunki katakka bir marta tegiladi; tarix uchun map, chunki takror qoidasi kalit bor-yo'qligi masalasi |
+| Exceptions | Noto'g'ri argumentlar, tugagan o'yinga otilgan o'q va urinishlari tugagan generator e'tiborsiz qoldirilmay, rad etiladi |
 
 ## 4.3 Yakuniy class modeli
 

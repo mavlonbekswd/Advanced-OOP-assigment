@@ -5,8 +5,9 @@
 ---
 
 The figures below were captured from the running application by driving it
-through its own buttons. The fleet generator is given a seeded random source, so
-the same images can be produced again.
+through its own buttons. The fleet generator is given a random source seeded
+with 2026, so the same images can be produced again; the application itself
+seeds from the clock.
 
 > **Figure 1** — A new game. All hundred squares unexplored, the fleet listed
 beside the grid and the counters at nought, seventy shots and sixteen ship
@@ -58,8 +59,9 @@ reached and how much of the fleet survived.
 ## O'zbekcha (tekshirish uchun — hisobotga kirmaydi)
 
 Quyidagi rasmlar ishlayotgan ilovani uning o'z tugmalari orqali boshqarib
-olingan. Flot generatoriga urug'langan tasodifiy manba beriladi, shuning uchun
-xuddi shu rasmlarni qayta olish mumkin.
+olingan. Flot generatoriga 2026 urug'i bilan tasodifiy manba beriladi, shuning
+uchun xuddi shu rasmlarni qayta olish mumkin; ilovaning o'zi esa soatdan urug'
+oladi.
 
 > **Rasm 1** — Yangi o'yin. Yuzta katakning hammasi ochilmagan, flot to'r yonida
 ro'yxatlangan, hisoblagichlar nolda: yetmishta o'q va o'n oltita kema katagi.

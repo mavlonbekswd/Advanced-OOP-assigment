@@ -34,8 +34,6 @@ does not, and whether it is worth restoring if the word limit allows.
 | 8 | [Conclusion](08-conclusion.md) | part of 5% | 72 | Complete |
 | 9 | [References](09-references.md) | part of 5% | — | Complete (Harvard; style to confirm) |
 | A | [Interview questions](appendix-a-interview-questions.md) | 10% | ~600 | Questions obtained; **answers must be written by the student** |
-| B | [Functional test cases](appendix-b-functional-tests.md) | part of 15% | — | Complete; fifteen cases |
-| C | [Object-oriented concepts](appendix-c-oop-concepts.md) | part of 10% | — | Complete; the table moved out of 4.2 |
 
 **Sections 1 to 8 are generated from the build scripts, not hand-edited.** Their
 prose is the text that goes into the Word document, so the two cannot drift: edit
@@ -66,18 +64,28 @@ figure captions live in the document rather than in section 5.
 
 | Measure | Words |
 | --- | --- |
-| Sections 1 to 8 of the Word document | **2,010** |
+| Sections 1 to 8 of the Word document, prose only | **2,122** |
 | The fourteen figure captions | 472 |
-| References and Appendices A, B and C | not counted |
+| The two tables in sections 4.2 and 6.2 | 380 |
+| References and Appendix A | not counted |
 
-The document was first written to the 3,000-word maximum and reached 2,986. It has
-since been cut to the **recommended 1,500–2,000**, which is the figure the module
+The document was first written to the 3,000-word maximum and reached 2,986. It was
+cut to 2,010 against the **recommended 1,500–2,000**, which is the figure the module
 leader states, on the reasoning that words over the recommendation earn nothing and
 cost marks under report quality.
 
+It then rose again, to 2,122 words of prose, when Appendices B and C were folded into
+sections 6.2 and 4.2 and a set of verifiable facts was added — the toolchain, the
+measured contrast ratios, the generator retry bounds, the screenshot seed and the
+milestone dates. **Counting the two tables that moved in, the document is about 2,500
+words.** That is comfortably inside the 3,000 maximum and above the 2,000
+recommendation; whether the tables count at all is the question still open with the
+module leader. Only Appendix A, the interview questions, remains an appendix, because
+only it is named in the brief as a separate requirement.
+
 The cut removed restatement, not analysis. Section 5 lost its commentary because the
 ten captions already carry it; sections 3 and 4 lost the per-class narration that
-Figure 4 and Appendix C show more compactly; the paragraph in section 2.1 that
+Figure 4 and the concepts table show more compactly; the paragraph in section 2.1 that
 restates the requirements was kept almost whole, because planning carries 25% of the
 mark and that paragraph is the evidence the brief was read closely. Testing and
 critical evaluation, 15% each, kept every argument and lost only hedging.
@@ -193,7 +201,7 @@ What changed:
   board, a game lost on Hard, and the out-of-shots dialog. Figures are now 1 to 14.
 - **Figure 4 was redrawn** with the fourteen classes the code now has.
 - **Five functional cases were added** (F11 to F15) and were run against the real
-  window; their observed results are recorded in Appendix B.
+  window; their observed results are recorded in the table in section 6.2.
 - **The word count rose to 3,614 and was brought back to 2,951**, as described above.
 
 One correction worth noting: the old caption for Figure 7 said that both squares of a
@@ -204,7 +212,7 @@ a limitation with section 7.5 proposing the fix.
 
 Still outstanding: the student's name, SID and submission date on the cover; the ten
 interview answers in Appendix A; and the four questions for the module leader listed
-above, to which one should be added — whether Appendix C counts towards the word
+above, to which one should be added — whether the concept table counts towards the word
 limit, since the trimming pass assumes it does not.
 
 ## Progress note — 19 November 2026, later

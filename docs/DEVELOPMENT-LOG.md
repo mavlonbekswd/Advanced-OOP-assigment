@@ -337,3 +337,37 @@ for comparison: it is two-sided, with the computer firing back, and the player d
 their own ships into place. Neither is in Part A of the brief, and neither was added.
 It has no coordinate labels, no grid lines, and text in its options panel that cannot
 be read against its background, all of which this project does better.
+
+## 6 December 2026 — appendices folded in, and the report given harder facts
+
+Appendices B and C were removed as appendices. The brief's list of required report
+contents names "functional and unit testing" and "ten tutorial interview questions",
+so the functional cases are required evidence and the interview questions are a
+requirement in their own right; the object-oriented concepts table is named nowhere.
+Deleting the first two would therefore have thrown away marks, so the functional
+table moved into section 6.2 and the concepts table into section 4.2, where both had
+been before the word count pushed them out. Appendix A is now the only appendix.
+
+The prose was then enriched with facts that can be checked against this repository
+rather than taken on trust:
+
+- 1,866 lines of Java across the fourteen classes
+- the generator allows two hundred attempts per ship and a hundred whole-fleet
+  restarts before raising
+- the screenshots are produced from a generator seeded with 2026; the application
+  itself seeds from the clock
+- OpenJDK 23.0.2 on macOS, with `javac -Xlint:all` and `javadoc` both silent
+- the measured contrast ratios, 3.68 on a miss, 4.23 on a hit and 9.01 on a sunk
+  square, against the 1.29, 1.48 and 3.16 a disabled button would otherwise give
+- the milestone dates from this log: `Ship` on 14 November, `Board` on the 15th, the
+  generator, controller and interface on the 18th, difficulty on the 19th
+
+Prose now stands at 2,122 words and the two moved tables add about 380, so the
+document is roughly 2,500: inside the 3,000 maximum, above the 2,000 recommendation.
+
+The wording of section 6.2 was changed from "the finished game was also worked as a
+player would" to "worked through its own buttons, case by case". The second is what
+happened: `Capture.java` drives the real grid. The first invites the reader to assume
+a person sat at the application, and nobody has yet. `MANUAL-TEST-CHECKLIST.md` puts
+the fifteen cases in a form that can be worked through by hand, and once that is done
+the stronger wording can be used honestly.

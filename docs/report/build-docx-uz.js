@@ -90,10 +90,26 @@ body.push(p("Qiyinlik darajasi to'r o'lchamini va o'qlar sonini o'zgartiradi, bo
 
 body.push(h1("4. Amalga oshirish"));
 body.push(h2("4.1 Ilova qanday qurilgan"));
-body.push(p("3-bo'limda tasvirlangan to'rt qatlamda o'n to'rtta klass joylashgan. `Coordinate` - `equals` va `hashCode` ni qayta aniqlagan o'zgarmas katak manzili; ularsiz takroriy o'q tanib olinmas edi. `Ship` konstruktori kerakli uzunlikdagi to'g'ri, uzluksiz chiziq bo'lmagan har qanday narsani rad etadi. `Board` kemalar va o'qlar tarixiga egalik qiladi va joylashuv bo'yicha yagona hokimiyat: chegaradan tashqaridagi yoki mavjud kemadan bir qator va bir ustun ichidagi har qanday katakni rad etadi - diagonal qoida aynan shunday majburlanadi."));
-body.push(p("`RandomShipPlacer` flotni eng uzun kemadan boshlab quradi, chunki to'rt katakli Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi; urinishlar tugaganda cheksiz aylanish emas, istisno chiqariladi. `GameController` o'qlarni taxtaga uzatadi, o'q va tegishlarni sanaydi, hamda o'yin yutilganmi, o'q chegarasida yutqazilganmi yoki hali davom etayotganini hal qiladi. Interfeysda `CellStyle` bitta katakning rangi va belgisini qaytaradi va hech qanday komponentga tegmaydi, shuning uchun talab qilingan ranglarni displeysiz tekshirish mumkin; `BoardPanel` esa yorliqlangan to'rni chizadi va bosishni o'zining listener interfeysi orqali xabar qiladi."));
+body.push(p("3-bo'limda tasvirlangan to'rt qatlamda o'n to'rtta klass, 1,866 qator Java kodi joylashgan. `Coordinate` - `equals` va `hashCode` ni qayta aniqlagan o'zgarmas katak manzili; ularsiz takroriy o'q tanib olinmas edi. `Ship` konstruktori kerakli uzunlikdagi to'g'ri, uzluksiz chiziq bo'lmagan har qanday narsani rad etadi. `Board` kemalar va o'qlar tarixiga egalik qiladi va joylashuv bo'yicha yagona hokimiyat: chegaradan tashqaridagi yoki mavjud kemadan bir qator va bir ustun ichidagi har qanday katakni rad etadi - diagonal qoida aynan shunday majburlanadi."));
+body.push(p("`RandomShipPlacer` flotni eng uzun kemadan boshlab quradi, chunki to'rt katakli Battleship'ni bo'sh taxtaga qo'yish ancha kam urinish sarflaydi. Bitta kemaga ikki yuz urinish, butun flotga yuz marta qayta boshlash beriladi; ular tugaganda cheksiz aylanish emas, istisno chiqariladi. `GameController` o'qlarni taxtaga uzatadi, o'q va tegishlarni sanaydi, hamda o'yin yutilganmi, o'q chegarasida yutqazilganmi yoki hali davom etayotganini hal qiladi. Interfeysda `CellStyle` bitta katakning rangi va belgisini qaytaradi va hech qanday komponentga tegmaydi, shuning uchun talab qilingan ranglarni displeysiz tekshirish mumkin; `BoardPanel` esa yorliqlangan to'rni chizadi va bosishni o'zining listener interfeysi orqali xabar qiladi."));
 body.push(h2("4.2 Obyektga yo'naltirilgan tushunchalar"));
-body.push(p("Ilova C topshiriq sanagan tushunchalardan o'n ikkitasini kodga bog'laydi; yo'q uchtasi 7.4-bo'limda izohlangan."));
+body.push(p("Topshiriq sanagan tushunchalardan o'n ikkitasi namoyish etilgan. Quyidagi jadval har birining kodda qayerda uchrashini ko'rsatadi; yo'q uchtasi 7.4-bo'limda izohlangan."));
+body.push(table([1800, 7000], [
+  ["Tushuncha", "Loyihada qayerda uchraydi"],
+  ["Encapsulation", "Har bir maydon private, kolleksiyalar nusxalanib kiradi va o'zgartirib bo'lmaydigan holda qaytadi; flot ro'yxatlanganda ham kemalar oshkor qilinmaydi"],
+  ["Abstraction", "`ShipType`, `ShotResult` va `Difficulty` dasturga kerak narsani nomlaydi, qanday saqlanishini oshkor qilmasdan"],
+  ["Inheritance", "`GameWindow` klassi `JFrame` dan meros oladi"],
+  ["Polymorphism", "Swing listener va komponentlarni ularning e'lon qilingan turlari orqali ishlatadi"],
+  ["Interfaces", "`BoardPanel` o'zining `ShotListener` interfeysini e'lon qiladi, shunda to'r bosishni uning ma'nosini bilmasdan xabar qila oladi; har katakda `ActionListener` ham bor"],
+  ["State", "Kemaning tegishlari va taxtaning o'qlar tarixi"],
+  ["Constructors", "To'g'rilikni kafolatlash uchun: noto'g'ri `Ship` yaratib bo'lmaydi"],
+  ["Overloading", "`Board` ning ikkita konstruktori, ikkita `createBoard` va ikkita `newGame` metodi"],
+  ["Overriding", "`Coordinate` da `equals`, `hashCode` va `toString`; `Difficulty` da `toString`, shunda combo box'ga renderer kerak bo'lmaydi"],
+  ["Architectural pattern", "To'rt paket bo'ylab Model-View-Controller"],
+  ["Collections", "Pozitsiyalar uchun list, chunki tartib muhim; tegishlar uchun set, chunki katakka bir marta tegiladi; tarix uchun map, chunki takror qoidasi kalit bor-yo'qligi masalasi"],
+  ["Exceptions", "Noto'g'ri argumentlar, tugagan o'yinga otilgan o'q va urinishlari tugagan generator e'tiborsiz qoldirilmay, rad etiladi"],
+]));
+body.push(new Paragraph({ text: "", spacing: { after: 160 } }));
 body.push(h2("4.3 Yakuniy class modeli"));
 body.push(...figure("docs/diagrams/figure-D-final-class-model.png", 540, 506, "Yakuniy kodning class modeli. 3-rasm bilan solishtiring: sakkizta klass qo'shilgan, lekin har bir bog'liqlik hamon ichkariga yo'nalgan."));
 body.push(p("Tayyor modelda o'n to'rtta klass bor, rejada oltita edi. Har bir bog'liqlik hamon ichkariga yo'naladi, modelda esa Swing haqida hech narsa yo'q."));
@@ -101,7 +117,7 @@ body.push(h2("4.4 Dastlabki rejadan farqlar"));
 body.push(p("Beshta o'zgarish qilindi. Kema turlari subclass emas, enum bilan birikkan bitta klass bo'ldi. JUnit o'rnini oddiy Java harness'lari egalladi, uning narxi 7.3-bo'limda. O'yin tugaganini tekshiruvchi qulf, sessiya fakti bilan to'r qoidasi orasidagi farq aniq bo'lgach, kontrollerga ketdi. Bitta klass deb rejalashtirilgan interfeys to'rtta bo'ldi. Beshinchisi - rejaning o'zi qarshi chiqqani: 2.1-bo'limda keyinga qoldirilgan qiyinlik darajalari qolgan ish tugagach qo'shildi, chunki `Board` allaqachon o'z o'lchamini konstruktor argumenti sifatida olardi va u argument allaqachon testlangan edi."));
 
 body.push(h1("5. Izohlangan ekran tasvirlari"));
-body.push(p("Quyidagi rasmlar ishlayotgan ilovani uning o'z tugmalari orqali boshqarib olingan. Flot generatoriga urug'langan tasodifiy manba beriladi, shuning uchun xuddi shu rasmlarni qayta olish mumkin."));
+body.push(p("Quyidagi rasmlar ishlayotgan ilovani uning o'z tugmalari orqali boshqarib olingan. Flot generatoriga 2026 urug'i bilan tasodifiy manba beriladi, shuning uchun xuddi shu rasmlarni qayta olish mumkin; ilovaning o'zi esa soatdan urug' oladi."));
 body.push(...figure("docs/screenshots/01-new-game.png", 300, 270, "Yangi o'yin. Yuzta katakning hammasi ochilmagan, flot to'r yonida ro'yxatlangan, hisoblagichlar nolda: yetmishta o'q va o'n oltita kema katagi. Kema turgan katakni suvdan ajratib turadigan hech narsa yo'q."));
 body.push(...figure("docs/screenshots/02-in-progress.png", 300, 270, "O'yin davomida. Tegmagan o'qlar ko'k rangda va kichik nuqta bilan, tekkanlari esa qizil rangda va xoch bilan belgilanadi. O't ochilgan katak o'chiriladi, shuning uchun ikkinchi bosish hech narsa qilmaydi. Bitta Destroyer allaqachon cho'kkan va ro'yxatda chizib tashlangan."));
 body.push(...figure("docs/screenshots/03-ship-sunk.png", 300, 270, "Flotning yarmi cho'kkan. Yigirmata o'qdan keyin uchta kema chizib tashlangan. Cho'ktirishni yakunlagan katak to'qroq qizil rangga kiradi va xoch o'rniga to'ldirilgan kvadrat ko'rsatadi; o'sha kemaga oldinroq tekkan kataklar esa ochroq qizil bo'lib qoladi, chunki har bir katak unga tekkan o'qning natijasini saqlaydi."));
@@ -115,12 +131,32 @@ body.push(...figure("docs/screenshots/10-out-of-shots-message.png", 290, 90, "O'
 
 body.push(h1("6. Testlash"));
 body.push(h2("6.1 Unit testlash"));
-body.push(p("Testlash rivojlanish bilan birga bordi: har bir klass keyingisi yozilishidan oldin tekshirildi, va har bir tekshiruv avval yiqilgan holda ko'rildi, chunki hech qachon yiqilmagan tekshiruv noto'g'ri narsani tekshirayotgan bo'lishi mumkin. Tekshiruvlar JUnit testlari emas, oddiy Java klasslari."));
-body.push(p("Uch yuz o'n oltita tekshiruv o'tadi; ular to'g'ri va noto'g'ri qurishni, to'rtala chegarani, ustma-ustlikni, sakkiz yo'nalishdagi tegishni, tegishlar va o'tkazib yuborishlarni, takroriy o'qlarni, cho'kishni, g'alabani, yutqazishni va qayta boshlashni qamraydi. Belgi rangi har bir katak rangiga nisbatan o'lchanadi va uchga bir kontrast nisbatidan o'tishi shart."));
+body.push(p("Testlash rivojlanish bilan birga bordi: har bir klass keyingisi yozilishidan oldin tekshirildi, va har bir tekshiruv avval yiqilgan holda ko'rildi, chunki hech qachon yiqilmagan tekshiruv noto'g'ri narsani tekshirayotgan bo'lishi mumkin. Tekshiruvlar JUnit testlari emas, oddiy Java klasslari. Ular macOS'da OpenJDK 23.0.2 ustida ishga tushirilgan; `javac -Xlint:all` ham, `javadoc` ham hech qanday ogohlantirish bermaydi."));
+body.push(p("Uch yuz o'n oltita tekshiruv o'tadi; ular to'g'ri va noto'g'ri qurishni, to'rtala chegarani, ustma-ustlikni, sakkiz yo'nalishdagi tegishni, tegishlar va o'tkazib yuborishlarni, takroriy o'qlarni, cho'kishni, g'alabani, yutqazishni va qayta boshlashni qamraydi. Belgi rangi har bir katak rangiga nisbatan o'lchanadi va WCAG yirik matn uchun talab qiladigan uchga bir kontrast nisbatidan o'tishi shart: oq rang tegmagan o'qda 3.68, tekkanida 4.23, cho'kkanida 9.01 ga yetadi. O'chirilgan tugma odatda ishlatadigan kulrang esa atigi 1.29, 1.48 va 3.16 beradi - shuning uchun rang aniq belgilanadi."));
 body.push(p("Generator muammo tug'dirdi. `Board` kemalar qayerdaligini yashiradi - o'yin uchun bu to'g'ri, lekin yaratilgan flotni tekshirishning oddiy yo'lini qoldirmadi. Klassni faqat testga kerak bo'ladigan getter bilan zaiflashtirish o'rniga, tekshiruvlar har bir katakka o't ochadi va kemalarni bir-biriga tegib turgan tegishlar guruhi sifatida qayta tiklaydi; o'lchamlari to'rt, uch, uch, ikki, ikki va ikki bo'lgan oltita guruh flot tarkibini, ustma-ustlik yo'qligini va ajralish qoidasini bir vaqtda isbotlaydi."));
 body.push(p("O'yinni haqiqatan ham yutqazish mumkinmi degan savolni bitta misol bilan hal qilib bo'lmaydi, shuning uchun kontroller Hard darajasida o'nta urug' bilan oxirigacha o'ynaladi. Tekshiruvlarni avval yozish nuqson ham topdi: Battleship sig'maydigan kichik taxtada `Random.nextInt` ga musbat bo'lmagan chegara yetib borgan va Java kutubxonasi ichidan istisno chiqqan edi; endi generator taxtadan uzun kemani rad etadi."));
 body.push(h2("6.2 Funksional testlash"));
-body.push(p("Unit tekshiruvlar interfeysning to'g'ri ishlashini ko'rsata olmaydi, shuning uchun tayyor o'yin o'yinchi kabi ham ishlatib ko'rildi. O'n beshta holat Ilova B da keltirilgan; ulardan beshtasi qiyinlik darajasini qamraydi, jumladan interfeys o'yinchini o'zidan himoya qiladigan holat: daraja o'zgarishi davom etayotgan o'yinni yo'q qilishidan oldin u so'raydi."));
+body.push(p("Unit tekshiruvlar interfeysning to'g'ri ishlashini ko'rsata olmaydi, shuning uchun tayyor o'yin o'z tugmalari orqali holatma-holat ishlatib ko'rildi. O'n beshtadan beshtasi qiyinlik darajasini qamraydi, jumladan interfeys o'yinchini o'zidan himoya qiladigan holat: daraja o'zgarishi davom etayotgan o'yinni yo'q qilishidan oldin u so'raydi."));
+body.push(table([700, 2600, 3100, 2400], [
+  ["#", "Harakat", "Kutilgan natija", "Kuzatilgan"],
+  ["F1", "Ilovani ishga tushirish", "100 ta ochilmagan katak, o'q yo'q, olti kema ro'yxatda", "O'tdi, 5-rasm"],
+  ["F2", "Bo'sh katakni bosish", "Ko'k; o'q +1, tegish o'zgarmaydi", "O'tdi, 6-rasm"],
+  ["F3", "Kema katagini bosish", "Qizil; o'q +1, tegish +1", "O'tdi, 6-rasm"],
+  ["F4", "Allaqachon o't ochilgan katakni bosish", "Hech narsa o'zgarmaydi", "O'tdi; katak o'chirilgan"],
+  ["F5", "Kemaning oxirgi katagiga tegish", "To'q qizil, kema chizib tashlanadi, Sunk oshadi", "O'tdi, 6 va 7-rasm"],
+  ["F6", "Butun flotni cho'ktirish", "G'alaba oynasi va umumiy o'q soni", "O'tdi, 8 va 9-rasm"],
+  ["F7", "G'alabadan keyin bosish", "Hech narsa bo'lmaydi", "O'tdi; to'r o'chirilgan"],
+  ["F8", "New Game tugmasini bosish", "Taxta va hisoblagichlar tozalanadi, yangi flot", "O'tdi, 10-rasm"],
+  ["F9", "Ochilgan flotni sanash", "Bitta 4, ikkita 3, uchta 2, hech biri tegmagan", "O'tdi, 8-rasm"],
+  ["F10", "Ikkinchi o'yinni yutish", "Boshqa kataklarda boshqa flot", "O'tdi, 11-rasm"],
+  ["F11", "Easy ni tanlash", "To'r 12x12 qayta quriladi, yorliqlar L va 12 gacha, 144 o'q", "O'tdi, 12-rasm"],
+  ["F12", "Hard ni tanlash", "To'r 8x8 qayta quriladi, 40 o'q", "O'tdi; 64 katak, 0 / 40"],
+  ["F13", "Hard'da hamma o'qni sarflash", "O'q tugadi oynasi, to'r o'chadi, kemalar tirik qoladi", "O'tdi, 13 va 14-rasm"],
+  ["F14", "O'yinning ikkinchi o'qidan keyin darajani almashtirish", "Avval so'raydi; rad etilsa o'yin o'zgarmaydi", "O'tdi; hamon Hard, 2 / 40, holat satri o'zgarmagan"],
+  ["F15", "Rules tugmasini bosish", "Flot, ranglar va o'q chegarasini tushuntiradi", "O'tdi"],
+]));
+body.push(new Paragraph({ text: "", spacing: { after: 160 } }));
+body.push(p("F10 shuning uchun bor: 10-rasm 5-rasmdan farq qilmaydi, ya'ni yangi joylashuvni faqat ikkinchi o'yinni oxirigacha o'ynash ko'rsatadi."));
 body.push(p("Shu yo'l bilan ikkita nuqson topildi, ikkalasi ham barcha avtomatik tekshiruvlarga ko'rinmas edi. Birinchi interfeys o't ochilgan har bir katakka tipografik belgi chizardi va ularning hammasi bo'sh kvadrat bo'lib ko'rindi, chunki look and feel shriftida u belgilar uchun glif yo'q edi. Oddiy ASCII'ga o'tish ikkinchi nuqsonni ochdi: belgilar uchta nuqta bo'lib ko'rindi, chunki Swing tugmasining keng standart margin'i bitta harfga ham joy qoldirmagan edi. Keyinchalik belgilar qaytarildi - endi to'r avval shriftdan so'raydi."));
 
 body.push(h1("7. Tanqidiy baholash"));
@@ -128,12 +164,12 @@ body.push(h2("7.1 Ilova talablarni bajaradimi?"));
 body.push(p("Topshiriqdagi har bir talab bajarilgan, va u sanagan kengaytmalardan uchtasi ishlaydi: tasodifiy joylashtirish, sichqoncha bilan boshqariladigan interfeys va qiyinlik darajalari. Joylashtirish qoidalari uchun eng kuchli dalil - 8-rasm: flot yo'q qilinganda uning o'n oltita katagini ekranda sanash mumkin, ya'ni boshqa holda faqat avtomatik tekshiruvlarga ko'rinadigan talab ko'z bilan tasdiqlanadi. 11, 13 va 14-rasmlar tasodifiy joylashtirish va o'q chegarasida yutqazilgan o'yin uchun dalil qo'shadi."));
 body.push(p("Bitta talab shunchaki bajarilmay, talqin qilindi: topshiriq burchakda uchrashgan kemalar tegishgan hisoblanadimi - aytmaydi. Diagonal tegishni tegish deb hisoblash qat'iyroq o'qish, shuning uchun yaratilgan har qanday joylashuv yumshoqroq talqinda ham qonuniy bo'ladi."));
 body.push(h2("7.2 Reja tuzilganmi va unga amal qilinganmi?"));
-body.push(p("Rejalashtirish hujjati kod mavjud bo'lishidan oldin yozilgan va o'zgarishsiz saqlangan, ish tartibi unga amal qildi; rivojlanish jurnali har bosqichda nima qilinganini, jumladan nima noto'g'ri ketganini yozib bordi. Rejadan beshta farq 4.4-bo'limda sabablari bilan qayd etilgan."));
+body.push(p("Rejalashtirish hujjati kod mavjud bo'lishidan oldin yozilgan va o'zgarishsiz saqlangan, ish tartibi unga amal qildi: `Ship` 14-noyabr, `Board` 15-noyabr, generator, kontroller va interfeys 18-noyabr, qiyinlik darajasi 19-noyabr; rivojlanish jurnali har bosqichda nima qilinganini, jumladan nima noto'g'ri ketganini yozib bordi. Rejadan beshta farq 4.4-bo'limda sabablari bilan qayd etilgan."));
 body.push(h2("7.3 Cheklovlar"));
 body.push(p("Tekshiruvlar JUnit testlari emas, oddiy Java klasslari: bog'liqlik yo'q, lekin tan olingan framework ham emas, va ular birinchi xatoda to'xtaydi. Oynaning o'zida avtomatik qoplam yo'q - u haqiqiy interfeysda bajarilgan o'n beshta funksional holatga va o'zida hech qanday qoida saqlamasligiga tayanadi; 6.2-bo'limdagi ikkita chizish nuqsoni bu xavfni ko'rsatadi."));
 body.push(p("`Board` flot tarkibini majburlamaydi: joylashuv qoidalariga mos har qanday kemalarni qabul qiladi, ya'ni kelajakdagi chaqiruvchi noto'g'ri flotni hech kim to'smasdan qurib qo'yishi mumkin. Hech narsa saqlanmaydi, shuning uchun oyna yopilsa o'yin yo'qoladi; ikki o'yinchi rejimi esa umuman boshlanmadi. Kema cho'kkanda faqat uni yakunlagan katak to'qroq qizil bo'ladi."));
 body.push(h2("7.4 Obyektga yo'naltirilgan tushunchalar"));
-body.push(p("Topshiriq o'zi sanagan tushunchalarning ko'pini kutadi, lekin hammasini emas; shulardan o'n ikkitasi namoyish etilgan va Ilova C da keltirilgan. Uchtasi qaror bilan yo'q: abstract class ishlatilmagan, chunki hech qayerda ikkita implementatsiya qisman xulqni baham ko'rmaydi; ataylab design pattern kiritilmagan, tugma va uning listener'i orasidagi observer munosabati Swing'dan keladi; mutator metodlar esa deyarli yo'q, chunki koordinatalar va kema pozitsiyalari o'zgarmas."));
+body.push(p("Topshiriq o'zi sanagan tushunchalarning ko'pini kutadi, lekin hammasini emas; shulardan o'n ikkitasi namoyish etilgan va 4.2-bo'limda keltirilgan. Uchtasi qaror bilan yo'q: abstract class ishlatilmagan, chunki hech qayerda ikkita implementatsiya qisman xulqni baham ko'rmaydi; ataylab design pattern kiritilmagan, tugma va uning listener'i orasidagi observer munosabati Swing'dan keladi; mutator metodlar esa deyarli yo'q, chunki koordinatalar va kema pozitsiyalari o'zgarmas."));
 body.push(h2("7.5 Nimani yaxshilash mumkin"));
 body.push(p("Birinchi navbatda tekshiruvlarni JUnit'ga o'tkazish kerak - ball yo'qotishi eng ehtimolli bo'shliq shu. Undan keyin cho'kkan kemaning hamma kataklarini qayta belgilash, so'ngra o'yinni saqlash, so'ngra ikki o'yinchi rejimi."));
 
@@ -192,48 +228,6 @@ body.push(new Table({
 }));
 
 body.push(new Paragraph({ children: [new PageBreak()] }));
-body.push(h1("Ilova B: Funksional test holatlari"));
-body.push(p("Bu o'n beshta holat tayyor ilovada, uning o'z tugmalari orqali bajarildi; ular 6.2-bo'limda muhokama qilingan."));
-body.push(table([700, 2600, 3100, 2400], [
-  ["#", "Harakat", "Kutilgan natija", "Kuzatilgan"],
-  ["F1", "Ilovani ishga tushirish", "100 ta ochilmagan katak, o'q yo'q, olti kema ro'yxatda", "O'tdi, 5-rasm"],
-  ["F2", "Bo'sh katakni bosish", "Ko'k; o'q +1, tegish o'zgarmaydi", "O'tdi, 6-rasm"],
-  ["F3", "Kema katagini bosish", "Qizil; o'q +1, tegish +1", "O'tdi, 6-rasm"],
-  ["F4", "Allaqachon o't ochilgan katakni bosish", "Hech narsa o'zgarmaydi", "O'tdi; katak o'chirilgan"],
-  ["F5", "Kemaning oxirgi katagiga tegish", "To'q qizil, kema chizib tashlanadi, Sunk oshadi", "O'tdi, 6 va 7-rasm"],
-  ["F6", "Butun flotni cho'ktirish", "G'alaba oynasi va umumiy o'q soni", "O'tdi, 8 va 9-rasm"],
-  ["F7", "G'alabadan keyin bosish", "Hech narsa bo'lmaydi", "O'tdi; to'r o'chirilgan"],
-  ["F8", "New Game tugmasini bosish", "Taxta va hisoblagichlar tozalanadi, yangi flot", "O'tdi, 10-rasm"],
-  ["F9", "Ochilgan flotni sanash", "Bitta 4, ikkita 3, uchta 2, hech biri tegmagan", "O'tdi, 8-rasm"],
-  ["F10", "Ikkinchi o'yinni yutish", "Boshqa kataklarda boshqa flot", "O'tdi, 11-rasm"],
-  ["F11", "Easy ni tanlash", "To'r 12x12 qayta quriladi, yorliqlar L va 12 gacha, 144 o'q", "O'tdi, 12-rasm"],
-  ["F12", "Hard ni tanlash", "To'r 8x8 qayta quriladi, 40 o'q", "O'tdi; 64 katak, 0 / 40"],
-  ["F13", "Hard'da hamma o'qni sarflash", "O'q tugadi oynasi, to'r o'chadi, kemalar tirik qoladi", "O'tdi, 13 va 14-rasm"],
-  ["F14", "O'yinning ikkinchi o'qidan keyin darajani almashtirish", "Avval so'raydi; rad etilsa o'yin o'zgarmaydi", "O'tdi; hamon Hard, 2 / 40, holat satri o'zgarmagan"],
-  ["F15", "Rules tugmasini bosish", "Flot, ranglar va o'q chegarasini tushuntiradi", "O'tdi"],
-]));
-body.push(new Paragraph({ text: "", spacing: { after: 160 } }));
-body.push(p("F10 birinchi rasmlar to'plami ko'rib chiqilgandan keyin qo'shildi: 10-rasm 5-rasmdan farq qilmaydi, shuning uchun yangi joylashuvni faqat ikkinchi o'yinni oxirigacha o'ynash ko'rsata oladi. F11-F15 qiyinlik darajasi bilan birga qo'shildi. Beshtasidan F14 eng muhimi, chunki daraja tanlovchisi - davom etayotgan o'yinni tasodifan yo'q qila oladigan yagona boshqaruv elementi."));
-
-body.push(new Paragraph({ children: [new PageBreak()] }));
-body.push(h1("Ilova C: Loyihadagi obyektga yo'naltirilgan tushunchalar"));
-body.push(p("Topshiriq sanagan tushunchalardan o'n ikkitasi namoyish etilgan; yo'q uchtasi 7.4-bo'limda izohlangan. Bu jadval 4.2-bo'limning bir qismi edi va so'z chegarasiga sig'dirish uchun, funksional test holatlari bilan birga, bu yerga ko'chirildi."));
-body.push(table([1800, 7000], [
-  ["Tushuncha", "Loyihada qayerda uchraydi"],
-  ["Encapsulation", "Har bir maydon private, kolleksiyalar nusxalanib kiradi va o'zgartirib bo'lmaydigan holda qaytadi; flot ro'yxatlanganda ham kemalar oshkor qilinmaydi"],
-  ["Abstraction", "`ShipType`, `ShotResult` va `Difficulty` dasturga kerak narsani nomlaydi, qanday saqlanishini oshkor qilmasdan"],
-  ["Inheritance", "`GameWindow` klassi `JFrame` dan meros oladi"],
-  ["Polymorphism", "Swing listener va komponentlarni ularning e'lon qilingan turlari orqali ishlatadi"],
-  ["Interfaces", "`BoardPanel` o'zining `ShotListener` interfeysini e'lon qiladi, shunda to'r bosishni uning ma'nosini bilmasdan xabar qila oladi; har katakda `ActionListener` ham bor"],
-  ["State", "Kemaning tegishlari va taxtaning o'qlar tarixi"],
-  ["Constructors", "To'g'rilikni kafolatlash uchun: noto'g'ri `Ship` yaratib bo'lmaydi"],
-  ["Overloading", "`Board` ning ikkita konstruktori, ikkita `createBoard` va ikkita `newGame` metodi"],
-  ["Overriding", "`Coordinate` da `equals`, `hashCode` va `toString`; `Difficulty` da `toString`, shunda combo box'ga renderer kerak bo'lmaydi"],
-  ["Architectural pattern", "To'rt paket bo'ylab Model-View-Controller"],
-  ["Collections", "Pozitsiyalar uchun list, chunki tartib muhim; tegishlar uchun set, chunki katakka bir marta tegiladi; tarix uchun map, chunki takror qoidasi kalit bor-yo'qligi masalasi"],
-  ["Exceptions", "Noto'g'ri argumentlar, tugagan o'yinga otilgan o'q va urinishlari tugagan generator e'tiborsiz qoldirilmay, rad etiladi"],
-]));
-
 /* ---------- document ----------------------------------------------------- */
 
 write("Java tilida bir o'yinchili Battleship o'yini (o'zbekcha tarjima)",

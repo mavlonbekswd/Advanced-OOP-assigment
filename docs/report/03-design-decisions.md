@@ -12,7 +12,7 @@ opening a window.
 
 The three kinds of ship are not subclasses: the brief distinguishes them only by
 length, and a subclass adding no behaviour its parent lacks adds complexity
-without meaning, so a single `Ship` class holds a `ShipType` enum. Only `Board`
+without meaning, so one `Ship` class holds a `ShipType` enum. Only `Board`
 decides whether a placement is legal, the generator never judging the positions
 it chooses, so the rule about ships not touching appears in exactly one method.
 That is the DRY principle from the Week 7 lecture.
@@ -20,8 +20,8 @@ That is the DRY principle from the Week 7 lecture.
 `Board` never hands out its ships and the controller offers no route to it, so
 the interface receives only the board size, the outcome of every square fired
 at, the counts and whether the game is over: enough to draw the grid, not enough
-to expose where the ships are. `Board` reduces each ship to a `ShipStatus` so
-the enemy fleet can be listed without its positions leaving the model.
+to expose where the ships are. `Board` reduces each ship to a `ShipStatus`, so
+the enemy fleet is listed without its positions leaving the model.
 
 The difficulty setting changes the grid size and the number of shots and nothing
 else, since the brief fixes the fleet. Both belong in the model, as a
