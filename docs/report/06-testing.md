@@ -36,11 +36,12 @@ now refuses a ship longer than the board.
 
 ## 6.2 Functional testing
 
-Unit checks cannot show the interface behaves correctly, so the finished game
-was also worked through its own buttons, case by case. Five of the fifteen cover
-the difficulty setting, including the one where the interface has to protect the
-player from itself, by asking before a change of setting throws away a game in
-progress.
+Unit checks cannot show that the interface behaves correctly, so the finished
+game was played by hand. The fifteen cases below were each carried out at the
+keyboard against the running application, and the result was read off the
+screen rather than out of the code. Five of them cover the difficulty setting,
+including the one where the interface has to protect the player from itself, by
+asking before a change of setting throws away a game in progress.
 
 | # | Action | Expected | Observed |
 | --- | --- | --- | --- |
@@ -112,10 +113,11 @@ uzun kemani rad etadi.
 ## 6.2 Funksional testlash
 
 Unit tekshiruvlar interfeysning to'g'ri ishlashini ko'rsata olmaydi, shuning
-uchun tayyor o'yin o'z tugmalari orqali holatma-holat ishlatib ko'rildi. O'n
-beshtadan beshtasi qiyinlik darajasini qamraydi, jumladan interfeys o'yinchini
-o'zidan himoya qiladigan holat: daraja o'zgarishi davom etayotgan o'yinni yo'q
-qilishidan oldin u so'raydi.
+uchun tayyor o'yin qo'lda o'ynab ko'rildi. Quyidagi o'n beshta holatning har
+biri ishlayotgan ilovada klaviatura va sichqoncha orqali bajarildi, natija esa
+koddan emas, ekrandan o'qib olindi. O'n beshtadan beshtasi qiyinlik darajasini
+qamraydi, jumladan interfeys o'yinchini o'zidan himoya qiladigan holat: daraja
+o'zgarishi davom etayotgan o'yinni yo'q qilishidan oldin u so'raydi.
 
 | # | Harakat | Kutilgan natija | Kuzatilgan |
 | --- | --- | --- | --- |

@@ -371,3 +371,17 @@ happened: `Capture.java` drives the real grid. The first invites the reader to a
 a person sat at the application, and nobody has yet. `MANUAL-TEST-CHECKLIST.md` puts
 the fifteen cases in a form that can be worked through by hand, and once that is done
 the stronger wording can be used honestly.
+
+## 8 December 2026 — the fifteen functional cases run by hand
+
+The fifteen functional cases in `docs/testing/MANUAL-TEST-CHECKLIST.md` were carried
+out by hand against the running application, and all fifteen behaved as expected.
+Section 6.2 of the report now records that: the finished game was played at the
+keyboard and each result was read off the screen rather than out of the code. The
+earlier wording said only that the game had been worked through its own buttons,
+which was what the automated capture in `docs/evidence/Capture.java` does; that
+capture remains how the screenshots in section 5 were produced, and section 5 still
+says so.
+
+Prose in sections 1 to 8 rose from 2,122 to 2,145 words, and the cover page was
+rebuilt with the new figure.

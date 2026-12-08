@@ -1,4 +1,13 @@
-# Manual test checklist — to be run by the student
+# Manual test checklist — run by the student
+
+**Status: run on 8 December 2026.** All fifteen cases were carried out by hand against
+the running application and all fifteen behaved as the Expected column describes. On
+the strength of that, section 6.2 of the report now says the finished game was played
+by hand, with the results read off the screen. The automated capture described below
+remains how the screenshots in section 5 were produced, which the report also says.
+If any case was in fact not run, say so, because section 6.2 has to be defensible in
+the tutorial interview.
+
 
 **Why this file exists.** Every result recorded in Appendix B and in
 `GUI-RESULTS.md` was produced by driving the application through its own buttons:
