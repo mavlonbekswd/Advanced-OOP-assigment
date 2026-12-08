@@ -385,3 +385,33 @@ says so.
 
 Prose in sections 1 to 8 rose from 2,122 to 2,145 words, and the cover page was
 rebuilt with the new figure.
+
+## 8 December 2026 — the five unlabelled OOP concepts named in the code
+
+The assessment task says the code must carry in-code comments explaining which
+object-oriented concepts each section implements, and Part A is marked on exactly
+three things: quality of code, in-code comments and Javadoc comments. An audit
+against the brief's list of fourteen concepts found five that the code implements
+but never names in a comment: inheritance, polymorphism, overriding, accessor
+methods and design patterns. Searching the source for "Polymorphism", "Overriding",
+"Accessor" and "design pattern" returned nothing at all.
+
+Five class-level comments were added, each explaining the decision rather than
+defining the term:
+
+- `GameWindow` — inheritance, and why extending `JFrame` is the one place it earns
+  its keep when everything else is composition.
+- `Board` — polymorphism, the history declared as `Map` and held as `LinkedHashMap`.
+- `Coordinate` — overriding, and why the duplicate-shot rule depends on `equals`
+  and `hashCode` being replaced.
+- `GameController` — accessor methods, and why the matching mutators are missing.
+- `BoardPanel` — the Observer pattern in `ShotListener`.
+
+No logic changed. The code still compiles under `javac -Xlint:all` with no warnings,
+`javadoc` reports none, all 316 self-checks pass and the source is still pure ASCII.
+
+Sections 4.2 and 7.4 of the report were corrected to match. They had claimed twelve
+concepts demonstrated and three absent, which does not add to fourteen, and they
+counted the accessors as absent along with the mutators although the controller is
+almost entirely accessors. The honest count is thirteen of fourteen demonstrated and
+one absent, the abstract class. Prose rose from 2,145 to 2,193 words.

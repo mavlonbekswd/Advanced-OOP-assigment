@@ -23,6 +23,11 @@ import java.util.Objects;
  * <p>OOP: Overloading. Two constructors give the standard 10 by 10 game board and an
  * arbitrary size used by tests.
  *
+ * <p>OOP: Polymorphism. The shot history is declared as a Map and happens to be a
+ * LinkedHashMap. Every method here works through the declared type and never asks
+ * which one it really holds, so if the order shots were fired in ever stops
+ * mattering the field can change and no other line has to.
+ *
  * <p>OOP: Choice of collection. A Map from cell to outcome records shots, because
  * the duplicate-shot rule is a question of key presence; a LinkedHashMap preserves
  * the order in which the player fired.

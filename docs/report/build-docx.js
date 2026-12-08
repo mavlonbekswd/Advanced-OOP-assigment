@@ -86,7 +86,7 @@ body.push(h2('4.1 How the application is built'));
 body.push(p('Fourteen classes, 1,866 lines of Java, sit in the four layers described in section 3. `Coordinate` is an immutable square location overriding `equals` and `hashCode`, without which a repeated shot would not be recognised. The `Ship` constructor rejects anything that is not a straight unbroken line of the right length. `Board` owns the ships and the shot history and is the sole authority on placement, rejecting any square out of bounds or within one row and one column of an existing ship: that is how the diagonal rule is enforced.'));
 body.push(p('`RandomShipPlacer` builds a fleet longest ship first, since placing the four-square Battleship on an empty board wastes far fewer attempts. It allows a ship two hundred attempts and the whole fleet a hundred restarts, and raises an exception when those run out rather than looping. `GameController` passes shots to the board, counts shots and hits, and decides whether a game has been won, lost on the shot limit, or neither. In the interface, `CellStyle` returns the colour and mark for one square and touches no component, so the required colours can be checked with no display, while `BoardPanel` draws the labelled grid and reports a click through a listener interface of its own.'));
 body.push(h2('4.2 Object-oriented concepts'));
-body.push(p('Twelve of the concepts the brief lists are demonstrated. The table below names where each appears; the three that are absent are explained in section 7.4.'));
+body.push(p('The brief lists fourteen concepts and expects most of them. Thirteen are demonstrated; the table below names where each appears, and the one that is absent is explained in section 7.4.'));
 body.push(table([1800, 7000], [
   ['Concept', 'Where it appears in this project'],
   ['Encapsulation', 'Every field private; collections copied in and returned unmodifiable; ships never exposed, even when the fleet is listed'],
@@ -98,6 +98,8 @@ body.push(table([1800, 7000], [
   ['Constructors', 'Used to guarantee validity: an invalid `Ship` cannot be created'],
   ['Overloading', 'Two `Board` constructors, two `createBoard` methods and two `newGame` methods'],
   ['Overriding', '`equals`, `hashCode` and `toString` on `Coordinate`; `toString` on `Difficulty` so a combo box needs no renderer'],
+  ['Accessor methods', 'Nearly all of `GameController` reads the game rather than changes it, so the interface can draw a game without being handed one; the matching mutators are absent on purpose'],
+  ['Design pattern', 'Observer: `BoardPanel` announces a click through `ShotListener` and never learns who is listening or what it means'],
   ['Architectural pattern', 'Model-View-Controller across the four packages'],
   ['Collections', 'A list for positions (order matters), a set for hits (a square is struck once), a map for history (the duplicate rule is key presence)'],
   ['Exceptions', 'Invalid arguments, a shot at a finished game and an exhausted generator are all refused'],
@@ -162,7 +164,7 @@ body.push(h2('7.3 Limitations'));
 body.push(p('The checks are plain Java classes rather than JUnit tests: no dependencies, but not a recognised framework, and they stop at the first failure. The window has no automated coverage, resting instead on fifteen functional cases and on holding no rule of its own; the two rendering faults in section 6.2 show the risk in that.'));
 body.push(p('`Board` does not enforce the fleet composition, accepting any ships that fit the placement rules, so a future caller could build a wrong fleet unchallenged. Nothing is saved, so closing the window loses the game, and two-player play was not attempted. When a ship sinks, only the square that finished it turns the darker red.'));
 body.push(h2('7.4 Object-oriented concepts'));
-body.push(p('The brief expects most but not all of the concepts it lists; twelve are demonstrated and set out in section 4.2. Three are absent by decision: no abstract class, because nowhere do two implementations share partial behaviour; no deliberate design pattern, the observer relationship between a button and its listener coming from Swing; and almost no mutators, because coordinates and ship positions are immutable.'));
+body.push(p('Thirteen of the fourteen concepts the brief lists are demonstrated and set out in section 4.2. One is absent by decision: no abstract class, because nowhere in this design do two implementations share partial behaviour, and an abstract class with nothing to share would be an empty gesture. Two of the thirteen are present only in part. The observer pattern is real but small, one panel and one listener rather than a published subscription; and of the accessor and mutator pair the brief names together, the accessors are everywhere while the mutators are almost absent, because a coordinate and a ship’s positions cannot be changed once made.'));
 body.push(h2('7.5 What could be improved'));
 body.push(p('Converting the checks to JUnit would come first, as the gap most likely to cost marks. Re-marking every square of a sunk ship would follow, then saving a game in progress, then two-player play.'));
 

@@ -64,9 +64,9 @@ figure captions live in the document rather than in section 5.
 
 | Measure | Words |
 | --- | --- |
-| Sections 1 to 8 of the Word document, prose only | **2,145** |
+| Sections 1 to 8 of the Word document, prose only | **2,193** |
 | The fourteen figure captions | 472 |
-| The two tables in sections 4.2 and 6.2 | 380 |
+| The two tables in sections 4.2 and 6.2 | 430 |
 | References and Appendix A | not counted |
 
 The document was first written to the 3,000-word maximum and reached 2,986. It was
@@ -74,7 +74,7 @@ cut to 2,010 against the **recommended 1,500–2,000**, which is the figure the 
 leader states, on the reasoning that words over the recommendation earn nothing and
 cost marks under report quality.
 
-It then rose again, to 2,145 words of prose, when Appendices B and C were folded into
+It then rose again, to 2,193 words of prose, when Appendices B and C were folded into
 sections 6.2 and 4.2 and a set of verifiable facts was added — the toolchain, the
 measured contrast ratios, the generator retry bounds, the screenshot seed and the
 milestone dates. **Counting the two tables that moved in, the document is about 2,500
@@ -102,7 +102,7 @@ critical evaluation, 15% each, kept every argument and lost only hedging.
 | 8 Conclusion | part of 5% | 95 | 72 |
 | **Total** | | **2,986** | **2,010** |
 
-Run `node docs/report/build-docx.js "2,145"` from the repository root to rebuild; the
+Run `node docs/report/build-docx.js "2,193"` from the repository root to rebuild; the
 argument is only the figure printed on the cover. To measure the sections again, count
 the `h1`/`h2`/`p` strings of sections 1 to 8 in `build-docx.js`: `wordcount.sh` counts
 the Markdown files, which include the captions and the headings and so give a larger
@@ -137,8 +137,8 @@ rather than edited by hand. Everything that decides how a page looks lives in
 one document does not change the other** — the translation has to be edited by hand
 to match:
 
-    NODE_PATH=<folder containing node_modules> node docs/report/build-docx.js "2,145"
-    NODE_PATH=<folder containing node_modules> node docs/report/build-docx-uz.js "2,145"
+    NODE_PATH=<folder containing node_modules> node docs/report/build-docx.js "2,193"
+    NODE_PATH=<folder containing node_modules> node docs/report/build-docx-uz.js "2,193"
 
 After a change to either script, regenerate the Markdown sections from it as well, so
 the files in this folder keep saying what the documents say.

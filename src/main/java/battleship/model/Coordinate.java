@@ -6,6 +6,12 @@ import java.util.Objects;
  * Represents a cell location on a Battleship board.
  * Rows and columns are zero-based (the first cell is 0, 0).
  *
+ * <p>OOP: Overriding. equals and hashCode are replaced because the board keeps its
+ * shot history in a map keyed by coordinate, and two separate objects naming the
+ * same square have to count as one key; with the inherited versions the rule
+ * against firing twice at a square would never fire at all. toString is replaced so
+ * that a failing check names the square instead of printing an address.
+ *
  * <p>OOP: Encapsulation protects the immutable position state.
  * The constructor initialises the object; getters expose its values.
  */

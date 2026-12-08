@@ -30,6 +30,12 @@ import java.util.Objects;
  * condition of each ship and whether the game is over. The board itself, and
  * therefore the hidden positions of the ships, is never handed out.
  *
+ * <p>OOP: Accessor methods. Nearly everything public here reads the game rather
+ * than changes it, because the interface has to be able to draw a game without
+ * being handed one. The matching mutators are missing on purpose: nothing can set
+ * the shot count or declare the game won from outside, and the only two ways to
+ * change anything at all are to start a game and to fire at a square.
+ *
  * <p>OOP: Dependency injection. The fleet generator is supplied through a
  * constructor, so a test can start a game from a known seed.
  */

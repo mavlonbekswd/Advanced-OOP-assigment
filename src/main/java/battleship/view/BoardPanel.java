@@ -29,6 +29,12 @@ import java.util.Objects;
  * reports a click through {@link ShotListener}, and whoever built it decides what a
  * click means. That is what keeps the rules out of the drawing code.
  *
+ * <p>OOP: Design pattern. {@link ShotListener} is the Observer pattern, written for
+ * this project rather than borrowed from Swing: the panel announces that a square
+ * was clicked and knows nothing about who is listening or what the click will mean.
+ * That is what lets the grid be thrown away and rebuilt at a new size when the
+ * difficulty changes, without a single rule of the game being touched.
+ *
  * <p>OOP: Encapsulation. The buttons are private. The only way to change what the
  * grid shows is {@link #update(Map, boolean)}, so no other class can put the grid
  * into a state the game never reached.

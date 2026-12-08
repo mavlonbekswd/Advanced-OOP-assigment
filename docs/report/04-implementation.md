@@ -26,8 +26,9 @@ reports a click through a listener interface of its own.
 
 ## 4.2 Object-oriented concepts
 
-Twelve of the concepts the brief lists are demonstrated. The table below names
-where each appears; the three that are absent are explained in section 7.4.
+The brief lists fourteen concepts and expects most of them. Thirteen are
+demonstrated; the table below names where each appears, and the one that is
+absent is explained in section 7.4.
 
 | Concept | Where it appears in this project |
 | --- | --- |
@@ -40,6 +41,8 @@ where each appears; the three that are absent are explained in section 7.4.
 | Constructors | Used to guarantee validity: an invalid `Ship` cannot be created |
 | Overloading | Two `Board` constructors, two `createBoard` methods and two `newGame` methods |
 | Overriding | `equals`, `hashCode` and `toString` on `Coordinate`; `toString` on `Difficulty` so a combo box needs no renderer |
+| Accessor methods | Nearly all of `GameController` reads the game rather than changes it, so the interface can draw a game without being handed one; the matching mutators are absent on purpose |
+| Design pattern | Observer: `BoardPanel` announces a click through `ShotListener` and never learns who is listening or what it means |
 | Architectural pattern | Model-View-Controller across the four packages |
 | Collections | A list for positions (order matters), a set for hits (a square is struck once), a map for history (the duplicate rule is key presence) |
 | Exceptions | Invalid arguments, a shot at a finished game and an exhausted generator are all refused |
@@ -93,9 +96,9 @@ interfeysi orqali xabar qiladi.
 
 ## 4.2 Obyektga yo'naltirilgan tushunchalar
 
-Topshiriq sanagan tushunchalardan o'n ikkitasi namoyish etilgan. Quyidagi jadval
-har birining kodda qayerda uchrashini ko'rsatadi; yo'q uchtasi 7.4-bo'limda
-izohlangan.
+Topshiriq o'n to'rtta tushunchani sanaydi va ularning ko'pini kutadi. O'n
+uchtasi namoyish etilgan; quyidagi jadval har birining kodda qayerda uchrashini
+ko'rsatadi, yo'q bittasi esa 7.4-bo'limda izohlangan.
 
 | Tushuncha | Loyihada qayerda uchraydi |
 | --- | --- |
@@ -108,6 +111,8 @@ izohlangan.
 | Constructors | To'g'rilikni kafolatlash uchun: noto'g'ri `Ship` yaratib bo'lmaydi |
 | Overloading | `Board` ning ikkita konstruktori, ikkita `createBoard` va ikkita `newGame` metodi |
 | Overriding | `Coordinate` da `equals`, `hashCode` va `toString`; `Difficulty` da `toString`, shunda combo box'ga renderer kerak bo'lmaydi |
+| Accessor methods | `GameController` ning deyarli hammasi o'yinni o'zgartirmay o'qiydi, shunda interfeys o'yinni qo'lga olmasdan chiza oladi; mos keluvchi mutatorlar ataylab yo'q |
+| Design pattern | Observer: `BoardPanel` bosishni `ShotListener` orqali e'lon qiladi va kim eshitayotganini ham, buning ma'nosini ham bilmaydi |
 | Architectural pattern | To'rt paket bo'ylab Model-View-Controller |
 | Collections | Pozitsiyalar uchun list, chunki tartib muhim; tegishlar uchun set, chunki katakka bir marta tegiladi; tarix uchun map, chunki takror qoidasi kalit bor-yo'qligi masalasi |
 | Exceptions | Noto'g'ri argumentlar, tugagan o'yinga otilgan o'q va urinishlari tugagan generator e'tiborsiz qoldirilmay, rad etiladi |

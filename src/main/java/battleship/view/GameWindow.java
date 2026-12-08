@@ -33,6 +33,13 @@ import java.util.Objects;
  * grid reports a click through its own small listener interface. The window supplies
  * the behaviour; Swing decides when to run it.
  *
+ * <p>OOP: Inheritance. The window is a {@code JFrame} rather than holding one,
+ * because Swing expects the frame to be the thing it shows, and extending it is the
+ * only way to get a title bar, a close behaviour and a content pane as one object.
+ * This is the one place in the project where extending a class earns its keep;
+ * everywhere else the relationship is composition, which is why a Ship has no
+ * subclasses even though the brief names three kinds of ship.
+ *
  * <p>OOP: Composition. The window is assembled from a {@link BoardPanel} and a
  * {@link FleetPanel} rather than drawing everything itself, so each piece has one
  * job and can be changed without touching the other.

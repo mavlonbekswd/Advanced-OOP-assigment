@@ -43,12 +43,15 @@ darker red.
 
 ## 7.4 Object-oriented concepts
 
-The brief expects most but not all of the concepts it lists; twelve are
-demonstrated and set out in section 4.2. Three are absent by decision: no
-abstract class, because nowhere do two implementations share partial behaviour;
-no deliberate design pattern, the observer relationship between a button and its
-listener coming from Swing; and almost no mutators, because coordinates and ship
-positions are immutable.
+Thirteen of the fourteen concepts the brief lists are demonstrated and set out
+in section 4.2. One is absent by decision: no abstract class, because nowhere
+in this design do two implementations share partial behaviour, and an abstract
+class with nothing to share would be an empty gesture. Two of the thirteen are
+present only in part. The observer pattern is real but small, one panel and one
+listener rather than a published subscription; and of the accessor and mutator
+pair the brief names together, the accessors are everywhere while the mutators
+are almost absent, because a coordinate and a ship's positions cannot be
+changed once made.
 
 ## 7.5 What could be improved
 
@@ -102,13 +105,15 @@ cho'kkanda faqat uni yakunlagan katak to'qroq qizil bo'ladi.
 
 ## 7.4 Obyektga yo'naltirilgan tushunchalar
 
-Topshiriq o'zi sanagan tushunchalarning ko'pini kutadi, lekin hammasini emas;
-shulardan o'n ikkitasi namoyish etilgan va 4.2-bo'limda keltirilgan. Uchtasi
-qaror bilan yo'q: abstract class ishlatilmagan, chunki hech qayerda ikkita
-implementatsiya qisman xulqni baham ko'rmaydi; ataylab design pattern
-kiritilmagan, tugma va uning listener'i orasidagi observer munosabati Swing'dan
-keladi; mutator metodlar esa deyarli yo'q, chunki koordinatalar va kema
-pozitsiyalari o'zgarmas.
+Topshiriq sanagan o'n to'rtta tushunchadan o'n uchtasi namoyish etilgan va
+4.2-bo'limda keltirilgan. Bittasi qaror bilan yo'q: abstract class
+ishlatilmagan, chunki bu dizaynda hech qayerda ikkita implementatsiya qisman
+xulqni baham ko'rmaydi, baham ko'radigan narsasi yo'q abstract class esa quruq
+ko'rsatkich bo'lardi. O'n uchtadan ikkitasi faqat qisman mavjud. Observer
+andozasi haqiqiy, lekin kichik: bitta panel va bitta listener, e'lon qilingan
+obuna emas. Topshiriq birga sanagan accessor va mutator juftligidan esa
+accessorlar hamma joyda, mutatorlar deyarli yo'q, chunki koordinata va kema
+pozitsiyalarini yaratilgandan keyin o'zgartirib bo'lmaydi.
 
 ## 7.5 Nimani yaxshilash mumkin
 
