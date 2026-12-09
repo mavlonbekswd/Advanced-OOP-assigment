@@ -31,25 +31,35 @@ const WORDS = process.argv[2] || "2,010";
 /* ---------- cover -------------------------------------------------------- */
 
 const cover = [
-  new Paragraph({ text: "", spacing: { after: 1200 } }),
-  coverLine("Java tilida bir o'yinchili Battleship o'yini", { bold: true, size: 44 }),
-  coverLine("Dizayn, amalga oshirish va testlash", { size: 28 }),
-  new Paragraph({ text: "", spacing: { after: 600 } }),
-  coverLine("MOD004883 Advanced Object-Oriented Programming", { size: 24 }),
-  coverLine("Element 010, Komponent 2: rivojlanish hisoboti", { size: 24 }),
-  new Paragraph({ text: "", spacing: { after: 600 } }),
-  coverLine("Talaba ismi: [to'ldirilsin]", { size: 24 }),
-  coverLine("Talaba raqami (SID): [to'ldirilsin]", { size: 24 }),
-  coverLine("Anglia Ruskin University", { size: 24 }),
-  new Paragraph({ text: "", spacing: { after: 600 } }),
-  coverLine("1-8-bo'limlar so'zlar soni: " + WORDS + " (inglizcha asl nusxada)", { size: 22 }),
-  new Paragraph({ text: "", spacing: { after: 600 } }),
-  coverLine("Bu hujjat - topshiriladigan inglizcha hisobotning o'zbekcha tarjimasi.",
-      { size: 22, bold: true }),
-  coverLine("Topshiriladigan rasmiy nusxa - inglizcha versiya "
-      + "(MOD004883-Component2-Report.docx).", { size: 20, italics: true }),
+  new Paragraph({ text: "", spacing: { after: 900 } }),
+  coverLine("Java tilida bir o'yinchili Battleship o'yini", { bold: true, size: 36 }),
+  coverLine("Dizayn, amalga oshirish va testlash", { bold: true, size: 36 }),
+  new Paragraph({ text: "", spacing: { after: 1100 } }),
+
+  coverLine("Mavlonbek Sultonbekov", { bold: true, size: 26 }),
+  new Paragraph({ text: "", spacing: { after: 120 } }),
+  coverLine("SID: 2413667", { bold: true, size: 24 }),
+  new Paragraph({ text: "", spacing: { after: 240 } }),
+  coverLine("Kurs: BEng Computer Science", { size: 24, smallCaps: true }),
+  new Paragraph({ text: "", spacing: { after: 240 } }),
+  coverLine("Modul rahbari:", { bold: true, size: 24 }),
+  new Paragraph({ text: "", spacing: { after: 1100 } }),
+
+  coverLine("MOD004883 Advanced Object-Oriented Programming moduli", { size: 22, smallCaps: true }),
+  coverLine("Element 010, Komponent 2 talablari uchun topshirilgan hisobot", { size: 22, smallCaps: true }),
+  new Paragraph({ text: "", spacing: { after: 450 } }),
+
+  coverLine("School of Computing and Information Science", { size: 22, smallCaps: true }),
+  coverLine("Anglia Ruskin University", { size: 22, smallCaps: true }),
+  coverLine("11/12/2026", { size: 22 }),
+  new Paragraph({ text: "", spacing: { after: 450 } }),
+
+  coverLine("1-8-bo'limlar so'zlar soni: " + WORDS + " (inglizcha asl nusxada)", { size: 20 }),
+  coverLine("Bu hujjat - topshiriladigan inglizcha hisobotning o'zbekcha tarjimasi.", { size: 20, bold: true }),
+  coverLine("Rasmiy nusxa - MOD004883-Component2-Report.docx.", { size: 18, italics: true }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
+
 
 const frontMatter = common.frontMatter("Mundarija", "Rasmlar ro'yxati", "Rasm");
 

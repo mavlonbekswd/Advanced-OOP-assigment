@@ -429,3 +429,14 @@ hit. The clicked squares are the `Map` in `Board`.
 Prose in sections 1 to 8 stands at 2,193 words after the five OOP comments were named
 in the code and sections 4.2 and 7.4 were brought into line with it. Appendix A is not
 counted towards the limit.
+
+## 9 December 2026 — the cover page rebuilt
+
+The cover now follows the layout of the School's other reports: title, then the
+student's name, SID, course and module leader, then the submission line, the school,
+the university and the date, each of the lower blocks in small capitals. Mavlonbek
+Sultonbekov, SID 2413667, 11/12/2026. The module leader's name is still to be filled
+in, and the ARU crest the printed template carries is not in this repository.
+
+The section is now a title page, so the cover carries no page number; numbering starts
+at the contents.

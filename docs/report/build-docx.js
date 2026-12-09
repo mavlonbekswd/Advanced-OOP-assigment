@@ -27,20 +27,32 @@ const figure = (file, width, height, caption) =>
   common.figure('Figure', file, width, height, caption);
 
 const cover = [
-  new Paragraph({ text: '', spacing: { after: 1600 } }),
-  coverLine('A Single-Player Battleship Game in Java', { bold: true, size: 44 }),
-  coverLine('Design, Implementation and Testing', { size: 28 }),
-  new Paragraph({ text: '', spacing: { after: 800 } }),
-  coverLine('MOD004883 Advanced Object-Oriented Programming', { size: 24 }),
-  coverLine('Element 010, Component 2: Development Report', { size: 24 }),
-  new Paragraph({ text: '', spacing: { after: 800 } }),
-  coverLine('Student name: [to complete]', { size: 24 }),
-  coverLine('Student ID (SID): [to complete]', { size: 24 }),
-  coverLine('Anglia Ruskin University', { size: 24 }),
-  new Paragraph({ text: '', spacing: { after: 800 } }),
-  coverLine('Word count, sections 1 to 8: ' + WORDS, { size: 22 }),
-  coverLine('(excluding figure captions, references and appendices)', { size: 20, italics: true }),
-  coverLine('Submitted: [to complete]', { size: 22 }),
+  new Paragraph({ text: '', spacing: { after: 900 } }),
+  coverLine('A Single-Player Battleship Game in Java', { bold: true, size: 36 }),
+  coverLine('Design, Implementation and Testing', { bold: true, size: 36 }),
+  new Paragraph({ text: '', spacing: { after: 1200 } }),
+
+  coverLine('Mavlonbek Sultonbekov', { bold: true, size: 26 }),
+  new Paragraph({ text: '', spacing: { after: 120 } }),
+  coverLine('SID: 2413667', { bold: true, size: 24 }),
+  new Paragraph({ text: '', spacing: { after: 240 } }),
+  coverLine('Course: BEng Computer Science', { size: 24, smallCaps: true }),
+  new Paragraph({ text: '', spacing: { after: 240 } }),
+  coverLine('Module Leader:', { bold: true, size: 24 }),
+  new Paragraph({ text: '', spacing: { after: 1200 } }),
+
+  coverLine('A report submitted in fulfilment of the requirements', { size: 22, smallCaps: true }),
+  coverLine('for the module MOD004883 Advanced Object-Oriented Programming', { size: 22, smallCaps: true }),
+  coverLine('Element 010, Component 2', { size: 22, smallCaps: true }),
+  new Paragraph({ text: '', spacing: { after: 450 } }),
+
+  coverLine('School of Computing and Information Science', { size: 22, smallCaps: true }),
+  coverLine('Anglia Ruskin University', { size: 22, smallCaps: true }),
+  coverLine('11/12/2026', { size: 22 }),
+  new Paragraph({ text: '', spacing: { after: 450 } }),
+
+  coverLine('Word count, sections 1 to 8: ' + WORDS, { size: 20 }),
+  coverLine('(excluding figure captions, references and appendices)', { size: 18, italics: true }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 

@@ -229,8 +229,10 @@ function write(title, children, outputFile) {
       }],
     },
     sections: [{
-      properties: { type: SectionType.CONTINUOUS },
+      // The cover carries no page number, as a title page does not.
+      properties: { type: SectionType.CONTINUOUS, titlePage: true },
       footers: {
+        first: new Footer({ children: [new Paragraph({ text: '' })] }),
         default: new Footer({
           children: [new Paragraph({
             alignment: AlignmentType.CENTER,
