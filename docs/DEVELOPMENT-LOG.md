@@ -415,3 +415,17 @@ concepts demonstrated and three absent, which does not add to fourteen, and they
 counted the accessors as absent along with the mutators although the controller is
 almost entirely accessors. The honest count is thirteen of fourteen demonstrated and
 one absent, the abstract class. Prose rose from 2,145 to 2,193 words.
+
+## 9 December 2026 — Appendix A answered
+
+The ten interview answers were written in English by the student from the code, and
+have been placed in Appendix A in both documents. Three claims were corrected against
+the source before they went in: `ShipType` exposes only the length rather than "details
+such as" the length; a class extends only one class, which the fifth answer had left
+open; and the eighth answer had said a `Set` holds the clicked squares, when the only
+`Set` in the project is `Ship.hits`, recording which of that ship's own cells have been
+hit. The clicked squares are the `Map` in `Board`.
+
+Prose in sections 1 to 8 stands at 2,193 words after the five OOP comments were named
+in the code and sections 4.2 and 7.4 were brought into line with it. Appendix A is not
+counted towards the limit.

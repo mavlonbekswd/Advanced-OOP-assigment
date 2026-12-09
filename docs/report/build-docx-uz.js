@@ -203,7 +203,7 @@ for (const r of references) {
 
 body.push(new Paragraph({ children: [new PageBreak()] }));
 body.push(h1("Ilova A: Intervyu savollari"));
-body.push(p("Savollar o'zbekcha tarjimasi bilan, asl inglizcha matni qavs ichida keltirilgan. **Javoblarni talabaning o'zi, inglizcha va to'liq gaplar bilan yozishi shart** - savol varaqasi shuni talab qiladi."));
+body.push(p("Savollar o'zbekcha tarjimasi bilan, asl inglizcha matni qavs ichida keltirilgan. Javoblar talabaning o'zi tomonidan, savol varaqasi talab qilganidek inglizcha va to'liq gaplar bilan yozilgan."));
 const questions = [
   "OOP ning asosiy prinsiplari qanday? (What are the main principles of Object-Oriented programming?)",
   "Polimorfizm nima? (What is Polymorphism?)",
@@ -216,10 +216,22 @@ const questions = [
   "Ma'lumotlar bazasiga ulanish uchun odatda qaysi design pattern ishlatiladi? (Which Design Pattern is typically used for a database connection?)",
   "Event driven programming qayerda ishlatilishiga qanday misol keltirish mumkin? (What might be a good example of where to use event driven programming?)",
 ];
+const answers = [
+  "The four main principles are encapsulation, abstraction, inheritance, and polymorphism. In my Battleship game, `Coordinate` keeps its fields private, and `ShipType` exposes only the length, which is the one property the game needs. `GameWindow` inherits from `JFrame`, and `getShots` returns a `Map` backed by a `LinkedHashMap`.",
+  "Polymorphism lets code work with a common interface or parent type while the actual object provides the behaviour. In my game, `BoardPanel` calls a `ShotListener` when a square is clicked, and `GameWindow` supplies `this::fireAt` to handle the shot.",
+  "I would use protected when a method needs to be available to subclasses and classes in the same package while staying out of the public API. In my game, `Ship` and `Board` are both final, so I did not need to expose methods for subclasses.",
+  "Encapsulation hides internal data, prevents unwanted changes, and keeps objects in a valid state. In my game, `Board` keeps its ships list private, and `Ship` exposes its positions through an unmodifiable list. The `Ship` constructor also checks the data before creating the object.",
+  "Both can define methods that concrete classes must implement. In my game, `ShotListener` is an interface because `BoardPanel` only needs a contract for handling a shot. A Java class can implement several interfaces but extend only one class, and an abstract class can also have constructors, store instance state, and provide shared code.",
+  "Overloading means defining methods or constructors with the same name but different parameter lists. In my game, `Board()` creates the default 10 by 10 board, while `Board(int size)` lets me specify the board size. The compiler chooses which constructor to call based on the arguments.",
+  "Functional testing checks what the software does, while non-functional testing checks how well it does it. In my game, checking that hits and misses appear in the correct colours is a functional test. Measuring whether the shot marker meets a 3:1 contrast ratio is a non-functional accessibility check.",
+  "A queue is first in, first out, while a stack is last in, first out. In my game I used neither: a `List` holds the ships, a `Set` inside `Ship` records which of its own cells have been hit, and a `Map` holds the result of every shot. If I added an undo feature, I would use a stack to undo the most recent shot first.",
+  "A common approach is to use a Singleton to manage one shared connection pool for the application. In my game there is no database, so the game state is lost when the window closes.",
+  "Event-driven programming works well in graphical interfaces, where the application reacts to actions like clicks and key presses. In my game, clicking a square triggers an event, and `BoardPanel` passes it to the `fireAt` method of `GameWindow` through `ShotListener`.",
+];
 const qRows = [];
 questions.forEach((q, i) => {
   qRows.push([(i + 1) + "-savol", q]);
-  qRows.push([(i + 1) + "-javob", ""]);
+  qRows.push([(i + 1) + "-javob", answers[i]]);
 });
 body.push(new Table({
   columnWidths: [1600, 7200],

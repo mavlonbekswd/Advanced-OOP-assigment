@@ -77,7 +77,7 @@ cost marks under report quality.
 It then rose again, to 2,193 words of prose, when Appendices B and C were folded into
 sections 6.2 and 4.2 and a set of verifiable facts was added — the toolchain, the
 measured contrast ratios, the generator retry bounds, the screenshot seed and the
-milestone dates. **Counting the two tables that moved in, the document is about 2,500
+milestone dates. **Counting the two tables that moved in, the document is about 2,600
 words.** That is comfortably inside the 3,000 maximum and above the 2,000
 recommendation; whether the tables count at all is the question still open with the
 module leader. Only Appendix A, the interview questions, remains an appendix, because
