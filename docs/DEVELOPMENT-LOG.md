@@ -452,3 +452,27 @@ match: the final class model is Figure 4, the screenshots run 5 to 14.
 
 On the cover, the module leader line was removed and the course corrected to BEng
 Software Engineering.
+
+## 9 December 2026 — the prose cut from 2,193 to 1,903 words
+
+The limit itself is still unstated: Week 4 gives 3,000 for the component and about
+1,500 to 2,000 for the report, but nothing says whether captions, tables and the
+appendix count. The prose was therefore cut so that it clears the recommendation on
+its own and clears the maximum even when the tables and the fourteen captions are
+counted with it.
+
+Nothing was removed that carries a mark. What went was restatement: the paragraph in
+section 1 that listed the sections the contents page already lists; the sentence in
+4.3 that repeated its own figure caption; the note in 6.2 that repeated Figure 10's
+caption; the per-class narration in 4.1 that Figure 4 and the concepts table show
+more compactly; and the passages in 2.3, 2.4 and 2.5 that described diagrams instead
+of explaining them. Everything else was tightened rather than dropped, and the
+weighting decided how hard: section 2 (planning, 25%) lost 21 words, sections 3 and 4
+(implementation, 10%) lost 102 between them, and sections 6 and 7 (15% each) kept
+every argument, every figure and every measured number.
+
+A side effect of the check: the word counter had been silently stopping at the first
+apostrophe inside a single-quoted string, so one paragraph of section 6 went
+uncounted. The builder now uses a typographic apostrophe there, and the counts above
+are the corrected ones. A straight apostrophe in that position is a syntax error, so
+the mistake cannot recur unnoticed.

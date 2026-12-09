@@ -4,22 +4,16 @@
 
 ---
 
-This project produced a working single-player Battleship game that meets every
-requirement in the brief, together with three of the extensions it lists.
-Separating the rules from the interface allowed the game to be tested thoroughly
-before anything was drawn, and made the last of those extensions cheap to add
-after the rest was finished. Writing checks before code found two defects that
+This project produced a working single-player Battleship game meeting every
+requirement in the brief and three of its extensions. Separating the rules from
+the interface let the game be tested before anything was drawn, and made the
+last extension cheap to add. Writing checks before code found two defects that
 would otherwise have reached the finished application.
 
 <!-- UZ -->
 
----
-
-## O'zbekcha (tekshirish uchun — hisobotga kirmaydi)
-
-Ushbu loyiha topshiriqdagi har bir talabni bajaradigan, ishlaydigan bir
-o'yinchili Battleship o'yinini yaratdi, hamda unda sanalgan kengaytmalardan
-uchtasini. Qoidalarni interfeysdan ajratish o'yinni hech narsa chizilmasdan
-oldin puxta testlash imkonini berdi va oxirgi kengaytmani qolgan ishlar
-tugagandan keyin arzon qo'shish imkonini berdi. Tekshiruvlarni koddan oldin
-yozish esa aks holda tayyor ilovaga yetib boradigan ikkita nuqsonni topdi.
+Ushbu loyiha topshiriqdagi har bir talabni va uning uchta kengaytmasini
+bajaradigan, ishlaydigan bir o'yinchili Battleship o'yinini yaratdi. Qoidalarni
+interfeysdan ajratish o'yinni hech narsa chizilmasdan oldin testlash imkonini
+berdi va oxirgi kengaytmani arzon qildi. Tekshiruvlarni koddan oldin yozish esa
+aks holda tayyor ilovaga yetib boradigan ikkita nuqsonni topdi.
