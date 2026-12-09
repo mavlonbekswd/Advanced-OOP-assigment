@@ -49,7 +49,7 @@ absent is explained in section 7.4.
 
 ## 4.3 Final class model
 
-> **Figure 1** — Class model of the final code. Compare with Figure 3: eight
+> **Figure 4** — Class model of the final code. Compare with Figure 3: eight
 classes were added, and every dependency still points inwards.
 
 The finished model has fourteen classes where the plan had six. Every dependency
@@ -119,7 +119,7 @@ ko'rsatadi, yo'q bittasi esa 7.4-bo'limda izohlangan.
 
 ## 4.3 Yakuniy class modeli
 
-> **Rasm 1** — Yakuniy kodning class modeli. 3-rasm bilan solishtiring: sakkizta
+> **Rasm 4** — Yakuniy kodning class modeli. 3-rasm bilan solishtiring: sakkizta
 klass qo'shilgan, lekin har bir bog'liqlik hamon ichkariga yo'nalgan.
 
 Tayyor modelda o'n to'rtta klass bor, rejada oltita edi. Har bir bog'liqlik

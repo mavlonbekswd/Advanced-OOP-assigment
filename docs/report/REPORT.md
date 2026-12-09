@@ -1,8 +1,8 @@
 # Battleship development report — working draft
 
 Module MOD004883, Component 2. Author: Mavlonbek Sultonbekov, SID 2413667. The cover
-page carries 11/12/2026 as the submission date; the module leader's name is still
-blank there, and the deadline itself should be checked against Canvas.
+page carries 11/12/2026 as the submission date, which should be checked against
+Canvas. Course: BEng Software Engineering.
 
 **This is a draft, not a submission.** Sections marked PENDING have not been written,
 and sections marked BLOCKED cannot be written until something outside this repository

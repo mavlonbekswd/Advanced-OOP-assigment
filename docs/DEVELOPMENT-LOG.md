@@ -440,3 +440,15 @@ in, and the ARU crest the printed template carries is not in this repository.
 
 The section is now a title page, so the cover carries no page number; numbering starts
 at the contents.
+
+## 9 December 2026 — figure numbers written out, cover corrected
+
+The captions were numbered by a Word SEQ field, which only Word computes: every other
+reader showed "Figure - ..." with the number missing, while section 6.2 and section 7
+refer to figures by number throughout. The number is now written into the caption
+itself, and the table of figures collects the Caption style rather than the field.
+All fourteen read 1 to 14 in order in both documents, and the references in the text
+match: the final class model is Figure 4, the screenshots run 5 to 14.
+
+On the cover, the module leader line was removed and the course corrected to BEng
+Software Engineering.

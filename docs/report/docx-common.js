@@ -17,7 +17,8 @@ const path = require('path');
 const {
   AlignmentType, Document, Footer, HeadingLevel, ImageRun, LevelFormat,
   PageBreak, PageNumber, Packer, Paragraph, SectionType, SequentialIdentifier,
-  ShadingType, Table, TableCell, TableRow, TableOfContents, TextRun, WidthType,
+  ShadingType, StyleLevel, Table, TableCell, TableRow, TableOfContents, TextRun,
+  WidthType,
 } = require('docx');
 
 const BODY_FONT = 'Arial';
@@ -86,12 +87,23 @@ function pageBreak() {
 /* ---------- figures ------------------------------------------------------ */
 
 /**
- * A figure is the picture, then a caption numbered by a SEQ field so that the
- * table of figures can collect it.
+ * Counts the figures of each label, so the captions can be numbered here.
  *
- * @param label the word the caption starts with, also the SEQ field's name
+ * Word numbers a caption with a SEQ field, which it computes when the document
+ * is opened. Every other reader leaves the field empty, and a caption reading
+ * "Figure - ..." looks broken to anyone who opens the file in Preview, in a
+ * browser or in LibreOffice. The number is therefore written as plain text, and
+ * the table of figures collects the Caption style instead of a field name.
+ */
+const figureCounts = {};
+
+/**
+ * A figure is the picture, then its caption, numbered in order of appearance.
+ *
+ * @param label the word the caption starts with, counted separately per label
  */
 function figure(label, file, width, height, caption) {
+  figureCounts[label] = (figureCounts[label] || 0) + 1;
   return [
     new Paragraph({
       alignment: AlignmentType.CENTER,
@@ -107,9 +119,7 @@ function figure(label, file, width, height, caption) {
       style: 'Caption',
       spacing: { after: 240 },
       children: [
-        new TextRun({ text: label + ' ' }),
-        new SequentialIdentifier(label),
-        new TextRun({ text: ' — ' + caption }),
+        new TextRun({ text: label + ' ' + figureCounts[label] + ' — ' + caption }),
       ],
     }),
   ];
@@ -166,7 +176,7 @@ function frontTitle(text) {
  *
  * @param contentsTitle the heading above the list of sections
  * @param figuresTitle the heading above the list of figures
- * @param label the SEQ field name the figure captions use
+ * @param label kept so each document states its own caption word
  */
 function frontMatter(contentsTitle, figuresTitle, label) {
   return [
@@ -174,7 +184,11 @@ function frontMatter(contentsTitle, figuresTitle, label) {
     new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-2' }),
     pageBreak(),
     frontTitle(figuresTitle),
-    new TableOfContents('Figures', { hyperlink: true, captionLabel: label }),
+    // Collected by paragraph style, because the captions above hold no field.
+    new TableOfContents('Figures', {
+      hyperlink: true,
+      stylesWithLevels: [new StyleLevel('Caption', 1)],
+    }),
     pageBreak(),
   ];
 }

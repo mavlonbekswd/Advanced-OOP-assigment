@@ -36,9 +36,7 @@ const cover = [
   new Paragraph({ text: '', spacing: { after: 120 } }),
   coverLine('SID: 2413667', { bold: true, size: 24 }),
   new Paragraph({ text: '', spacing: { after: 240 } }),
-  coverLine('Course: BEng Computer Science', { size: 24, smallCaps: true }),
-  new Paragraph({ text: '', spacing: { after: 240 } }),
-  coverLine('Module Leader:', { bold: true, size: 24 }),
+  coverLine('Course: BEng Software Engineering', { size: 24, smallCaps: true }),
   new Paragraph({ text: '', spacing: { after: 1200 } }),
 
   coverLine('A report submitted in fulfilment of the requirements', { size: 22, smallCaps: true }),

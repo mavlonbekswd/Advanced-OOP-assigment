@@ -40,9 +40,7 @@ const cover = [
   new Paragraph({ text: "", spacing: { after: 120 } }),
   coverLine("SID: 2413667", { bold: true, size: 24 }),
   new Paragraph({ text: "", spacing: { after: 240 } }),
-  coverLine("Kurs: BEng Computer Science", { size: 24, smallCaps: true }),
-  new Paragraph({ text: "", spacing: { after: 240 } }),
-  coverLine("Modul rahbari:", { bold: true, size: 24 }),
+  coverLine("Kurs: BEng Software Engineering", { size: 24, smallCaps: true }),
   new Paragraph({ text: "", spacing: { after: 1100 } }),
 
   coverLine("MOD004883 Advanced Object-Oriented Programming moduli", { size: 22, smallCaps: true }),

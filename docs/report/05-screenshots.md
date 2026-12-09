@@ -9,47 +9,47 @@ through its own buttons. The fleet generator is given a random source seeded
 with 2026, so the same images can be produced again; the application itself
 seeds from the clock.
 
-> **Figure 1** — A new game. All hundred squares unexplored, the fleet listed
+> **Figure 5** — A new game. All hundred squares unexplored, the fleet listed
 beside the grid and the counters at nought, seventy shots and sixteen ship
 squares. Nothing distinguishes a square holding a ship from water.
 
-> **Figure 2** — A game in progress. Misses are blue and carry a small dot, hits
+> **Figure 6** — A game in progress. Misses are blue and carry a small dot, hits
 are red and carry a cross. A square already fired at is disabled, so a second
 click does nothing. One Destroyer has already gone down and is crossed off in
 the list.
 
-> **Figure 3** — Half the fleet sunk. Twenty shots in, three ships are crossed
+> **Figure 7** — Half the fleet sunk. Twenty shots in, three ships are crossed
 off. The square that completes a sinking turns a darker red and carries a filled
 square instead of a cross; the earlier hits on that ship stay the lighter red,
 because each square records the outcome of the shot that struck it.
 
-> **Figure 4** — Victory. The fleet is destroyed in fifty-six of the seventy
+> **Figure 8** — Victory. The fleet is destroyed in fifty-six of the seventy
 shots. All sixteen ship squares are now red and can be counted on screen: one
 line of four, two of three and three of two, none touching at an edge or a
 corner. The grey squares are the ones never fired at.
 
-> **Figure 5** — The victory message. A dialog reports the end of the game and
+> **Figure 9** — The victory message. A dialog reports the end of the game and
 the number of shots.
 
-> **Figure 6** — After New Game. The board and both counters are cleared. The
+> **Figure 10** — After New Game. The board and both counters are cleared. The
 image is indistinguishable from Figure 5, which is the point: nothing of the
 finished game remains and the new fleet is hidden again.
 
-> **Figure 7** — The second game, won. Because a cleared board looks exactly
+> **Figure 11** — The second game, won. Because a cleared board looks exactly
 like one that has never been played, the second game was played out as well. Its
 fleet lies in different squares and took fifty-nine shots, which is what shows
 that the ships really were placed again rather than reused.
 
-> **Figure 8** — The Easy setting. Choosing a different setting rebuilds the
+> **Figure 12** — The Easy setting. Choosing a different setting rebuilds the
 grid. The board is twelve by twelve, the labels run to L and to 12, and a
 hundred and forty-four shots are allowed: one per square, so this setting cannot
 be lost.
 
-> **Figure 9** — Losing on Hard. The board is eight by eight and only forty
+> **Figure 13** — Losing on Hard. The board is eight by eight and only forty
 shots are allowed. Here they were fired in order rather than hunted, and they
 ran out with three ships still afloat and the bottom three rows never touched.
 
-> **Figure 10** — The out-of-shots message. The dialog names the limit that was
+> **Figure 14** — The out-of-shots message. The dialog names the limit that was
 reached and how much of the fleet survived.
 
 <!-- UZ -->
@@ -63,47 +63,47 @@ olingan. Flot generatoriga 2026 urug'i bilan tasodifiy manba beriladi, shuning
 uchun xuddi shu rasmlarni qayta olish mumkin; ilovaning o'zi esa soatdan urug'
 oladi.
 
-> **Rasm 1** — Yangi o'yin. Yuzta katakning hammasi ochilmagan, flot to'r yonida
+> **Rasm 5** — Yangi o'yin. Yuzta katakning hammasi ochilmagan, flot to'r yonida
 ro'yxatlangan, hisoblagichlar nolda: yetmishta o'q va o'n oltita kema katagi.
 Kema turgan katakni suvdan ajratib turadigan hech narsa yo'q.
 
-> **Rasm 2** — O'yin davomida. Tegmagan o'qlar ko'k rangda va kichik nuqta
+> **Rasm 6** — O'yin davomida. Tegmagan o'qlar ko'k rangda va kichik nuqta
 bilan, tekkanlari esa qizil rangda va xoch bilan belgilanadi. O't ochilgan katak
 o'chiriladi, shuning uchun ikkinchi bosish hech narsa qilmaydi. Bitta Destroyer
 allaqachon cho'kkan va ro'yxatda chizib tashlangan.
 
-> **Rasm 3** — Flotning yarmi cho'kkan. Yigirmata o'qdan keyin uchta kema chizib
+> **Rasm 7** — Flotning yarmi cho'kkan. Yigirmata o'qdan keyin uchta kema chizib
 tashlangan. Cho'ktirishni yakunlagan katak to'qroq qizil rangga kiradi va xoch
 o'rniga to'ldirilgan kvadrat ko'rsatadi; o'sha kemaga oldinroq tekkan kataklar
 esa ochroq qizil bo'lib qoladi, chunki har bir katak unga tekkan o'qning
 natijasini saqlaydi.
 
-> **Rasm 4** — G'alaba. Flot yetmishta o'qdan ellik oltitasida yo'q qilingan.
+> **Rasm 8** — G'alaba. Flot yetmishta o'qdan ellik oltitasida yo'q qilingan.
 O'n oltita kema katagining hammasi endi qizil va ularni ekranda sanash mumkin:
 to'rttalik bitta qator, uchtalik ikkita va ikkitalik uchta, hech biri yon tomoni
 yoki burchagi bilan tegmagan. Kulrang kataklar - umuman o't ochilmaganlari.
 
-> **Rasm 5** — G'alaba xabari. Muloqot oynasi o'yin tugaganini va sarflangan
+> **Rasm 9** — G'alaba xabari. Muloqot oynasi o'yin tugaganini va sarflangan
 o'qlar sonini bildiradi.
 
-> **Rasm 6** — Yangi o'yindan keyin. Taxta va ikkala hisoblagich tozalangan.
+> **Rasm 10** — Yangi o'yindan keyin. Taxta va ikkala hisoblagich tozalangan.
 Rasm 5-rasmdan farq qilmaydi, mohiyat ham shunda: tugagan o'yindan hech narsa
 qolmaydi va yangi flot yana yashirinadi.
 
-> **Rasm 7** — Ikkinchi o'yin, yutilgan. Tozalangan taxta hech qachon
+> **Rasm 11** — Ikkinchi o'yin, yutilgan. Tozalangan taxta hech qachon
 o'ynalmagan taxtaga aynan o'xshagani uchun ikkinchi o'yin ham oxirigacha
 o'ynaldi. Uning floti boshqa kataklarda joylashgan va ellik to'qqizta o'q ketgan
 - aynan shu kemalar qayta joylashtirilganini, eskisi qayta ishlatilmaganini
 ko'rsatadi.
 
-> **Rasm 8** — Easy darajasi. Boshqa daraja tanlansa, to'r qaytadan quriladi.
+> **Rasm 12** — Easy darajasi. Boshqa daraja tanlansa, to'r qaytadan quriladi.
 Taxta o'n ikkiga o'n ikki, yorliqlar L va 12 gacha boradi, va bir yuz qirq
 to'rtta o'q beriladi: har katakka bittadan, shuning uchun bu darajada yutqazib
 bo'lmaydi.
 
-> **Rasm 9** — Hard darajasida yutqazish. Taxta sakkizga sakkiz va atigi qirqta
+> **Rasm 13** — Hard darajasida yutqazish. Taxta sakkizga sakkiz va atigi qirqta
 o'q beriladi. Bu yerda o'qlar qidirilmay, ketma-ket otilgan va uchta kema suzib
 yurgan holda tugagan; pastki uch qatorga umuman tegilmagan.
 
-> **Rasm 10** — O'q tugadi xabari. Muloqot oynasi yetib borilgan chegarani va
+> **Rasm 14** — O'q tugadi xabari. Muloqot oynasi yetib borilgan chegarani va
 flotning qancha qismi omon qolganini aytadi.
