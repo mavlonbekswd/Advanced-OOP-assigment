@@ -92,7 +92,7 @@ body.push(p('The difficulty setting changes the grid size and the shot limit and
 
 body.push(h1('4. Implementation'));
 body.push(h2('4.1 How the application is built'));
-body.push(p('Fourteen classes, 1,866 lines of Java, sit in the four layers of section 3. Three carry rules the diagram cannot show. `Coordinate` overrides `equals` and `hashCode`, without which a repeated shot would not be recognised. The `Ship` constructor rejects anything that is not a straight unbroken line of the right length. `Board` refuses any square out of bounds or within one row and one column of an existing ship, which is how the diagonal rule is enforced.'));
+body.push(p('Fourteen classes, 1,896 lines of Java, sit in the four layers of section 3. Three carry rules the diagram cannot show. `Coordinate` overrides `equals` and `hashCode`, without which a repeated shot would not be recognised. The `Ship` constructor rejects anything that is not a straight unbroken line of the right length. `Board` refuses any square out of bounds or within one row and one column of an existing ship, which is how the diagonal rule is enforced.'));
 body.push(p('`RandomShipPlacer` builds a fleet longest ship first, since the four-square Battleship wastes far fewer attempts on an empty board; it allows a ship two hundred attempts and the fleet a hundred restarts, then raises an exception rather than looping. `CellStyle` returns the colour and mark for one square and touches no component, which is what lets the required colours be checked with no display.'));
 body.push(h2('4.2 Object-oriented concepts'));
 body.push(p('The table names where each concept the brief lists appears; the one absent is explained in section 7.4.'));

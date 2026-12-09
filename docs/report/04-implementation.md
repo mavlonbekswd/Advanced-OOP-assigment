@@ -6,7 +6,7 @@
 
 ### 4.1 How the application is built
 
-Fourteen classes, 1,866 lines of Java, sit in the four layers of section 3.
+Fourteen classes, 1,896 lines of Java, sit in the four layers of section 3.
 Three carry rules the diagram cannot show. `Coordinate` overrides `equals` and
 `hashCode`, without which a repeated shot would not be recognised. The `Ship`
 constructor rejects anything that is not a straight unbroken line of the right
@@ -67,7 +67,7 @@ constructor argument.
 
 ### 4.1 Ilova qanday qurilgan
 
-3-bo'limdagi to'rt qatlamda o'n to'rtta klass, 1,866 qator Java kodi
+3-bo'limdagi to'rt qatlamda o'n to'rtta klass, 1,896 qator Java kodi
 joylashgan. Uchtasi diagramma ko'rsata olmaydigan qoidalarni saqlaydi.
 `Coordinate` `equals` va `hashCode` ni qayta aniqlaydi; ularsiz takroriy o'q
 tanib olinmas edi. `Ship` konstruktori kerakli uzunlikdagi to'g'ri, uzluksiz

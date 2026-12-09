@@ -2,7 +2,7 @@
 
 MOD004883 Advanced Object-Oriented Programming coursework.
 
-**Current state: the game is playable and the report is assembled. Model, random fleet generation, controller, difficulty settings and the Swing interface are implemented and tested; what remains is the student's own interview answers and the cover details.** Code, architecture, report drafts and test evidence are maintained together here.
+**Current state: the game is playable, the report is assembled and the cover details are filled in. Model, random fleet generation, controller, difficulty settings and the Swing interface are implemented and tested. What remains is the student's own answers to the ten interview questions in Appendix A, which the question sheet requires to be written by hand.** Code, architecture, report drafts and test evidence are maintained together here.
 
 Start with [documentation](docs/README.md), [architecture](docs/ARCHITECTURE.md), and [MVP roadmap](docs/ROADMAP.md).
 

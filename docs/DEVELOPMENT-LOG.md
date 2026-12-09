@@ -476,3 +476,16 @@ apostrophe inside a single-quoted string, so one paragraph of section 6 went
 uncounted. The builder now uses a typographic apostrophe there, and the counts above
 are the corrected ones. A straight apostrophe in that position is a syntax error, so
 the mistake cannot recur unnoticed.
+
+## 9 December 2026 — the code submission zip, and the line count corrected
+
+The assessment task says a Word document and "a zip file containing the Java code"
+must both be submitted via Canvas. Only the Word document existed, so
+`docs/submission/MOD004883-Component2-Code.zip` was built: the whole `src` tree,
+twenty-one Java files in all, fourteen of application code and seven of checks, plus
+the README that gives the commands to compile and run them. No compiled classes.
+
+Adding the five concept comments took the application from 1,866 to 1,896 lines, so
+section 4.1 of the report, which quotes that figure, was corrected and both
+documents rebuilt. The README no longer lists the cover details as outstanding,
+because they are filled in; the ten interview answers remain the one thing left.
